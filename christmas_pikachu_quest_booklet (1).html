@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Pikachu Quest Booklet - Grade 2 A1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #090d16 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Gold-Foil Embossed Storybook Cover */
+    .book-cover {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 45%, #450a0a 100%);
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 4px #eab308,
+        inset 0 0 0 10px #7f1d1d,
+        inset 0 0 0 12px rgba(250, 204, 21, 0.55);
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .gold-foil-text {
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 48%, #ca8a04 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+    }
+
+    /* Two-Page Parchment Spread */
+    .booklet-spread {
+      background: linear-gradient(90deg, #fef9ec 0%, #fdf3db 48%, #e5d3b3 50%, #fdf3db 52%, #fef9ec 100%);
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.75),
+        0 0 0 6px #78350f,
+        0 0 0 9px #eab308;
+      color: #1e293b;
+      position: relative;
+    }
+
+    .booklet-spine {
+      background: linear-gradient(90deg, rgba(120, 53, 15, 0) 0%, rgba(120, 53, 15, 0.24) 50%, rgba(120, 53, 15, 0) 100%);
+    }
+
+    .page-flip-anim {
+      animation: pageFlip 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pageFlip {
+      0% {
+        opacity: 0.35;
+        transform: perspective(1400px) rotateY(-12deg) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1400px) rotateY(0deg) scale(1);
+      }
+    }
+
+    /* Thunderbolt Flash Effect */
+    .thunder-flash {
+      animation: thunderFlash 0.55s ease-out;
+    }
+
+    @keyframes thunderFlash {
+      0% { background-color: rgba(250, 204, 21, 0.85); }
+      30% { background-color: rgba(255, 255, 255, 0.9); }
+      100% { background-color: transparent; }
+    }
+
+    /* Snowflakes */
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* Tactile Tile Button */
+    .word-tile {
+      box-shadow: 0 4px 0 #b45309;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .word-tile:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #b45309;
+    }
+
+    .active-team-ring {
+      box-shadow: 0 0 0 3px #facc15, 0 0 22px rgba(250, 204, 21, 0.7);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative">
+
+  <!-- Lightning Flash Overlay -->
+  <div id="lightningOverlay" class="fixed inset-0 pointer-events-none z-50"></div>
+
+  <!-- Snowfall Layer -->
+  <div id="snowLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- TOP SCOREBOARD & SLEIGH TRACK -->
+  <header class="w-full max-w-7xl mx-auto px-3 sm:px-6 pt-2.5 pb-1.5 relative z-20">
+    <div class="bg-slate-900/90 backdrop-blur-md border-2 border-yellow-500/60 rounded-2xl p-2.5 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
+
+      <!-- RED TEAM / 1P SOLO CARD -->
+      <div id="redTeamCard" onclick="selectActiveTeam('red')" class="lg:col-span-4 cursor-pointer rounded-xl bg-gradient-to-r from-red-800 to-red-950 border-2 border-red-400/70 px-3 py-2 flex items-center justify-between gap-2 transition active-team-ring">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Santa Cap Pikachu SVG -->
+          <div class="w-11 h-11 rounded-xl bg-yellow-400/20 border border-yellow-300 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 100 100" class="w-9 h-9">
+              <path d="M22 38 L8 10 L35 28 Z" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
+              <path d="M78 38 L92 10 L65 28 Z" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
+              <circle cx="50" cy="56" r="32" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
+              <path d="M28 32 Q50 12 72 32 L85 20 Q60 0 32 22 Z" fill="#EF4444" stroke="#1E293B" stroke-width="3" />
+              <rect x="25" y="28" width="50" height="10" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5" />
+              <circle cx="86" cy="20" r="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5" />
+              <circle cx="37" cy="52" r="5" fill="#1E293B" />
+              <circle cx="63" cy="52" r="5" fill="#1E293B" />
+              <circle cx="27" cy="64" r="6.5" fill="#EF4444" />
+              <circle cx="73" cy="64" r="6.5" fill="#EF4444" />
+              <path d="M43 65 Q50 71 57 65" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-1.5">
+              <span id="redTurnBadge" class="text-[10px] font-black bg-yellow-400 text-red-950 px-1.5 py-0.5 rounded">TURN</span>
+              <span id="redStreakText" class="text-xs font-bold text-amber-200">Streak: 0</span>
+              <span id="redDoubleBadge" class="hidden text-[10px] font-black bg-purple-500 text-white px-1.5 py-0.5 rounded">2X</span>
+            </div>
+            <input id="redTeamName" type="text" value="Santa Pikachu" onclick="event.stopPropagation()" class="bg-transparent border-b border-dashed border-red-300/60 focus:border-yellow-300 focus:outline-none font-black text-sm text-white w-36 sm:w-44 truncate" />
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex flex-col gap-0.5" onclick="event.stopPropagation()">
+            <button onclick="manualAdjustScore('red', 50)" class="px-1.5 py-0.5 text-[10px] font-black bg-yellow-400 text-red-950 rounded hover:bg-yellow-300">+50</button>
+            <button onclick="manualAdjustScore('red', -50)" class="px-1.5 py-0.5 text-[10px] font-black bg-black/50 text-red-200 rounded hover:bg-black/70">-50</button>
+          </div>
+          <div id="redScoreText" class="text-2xl sm:text-3xl font-black text-yellow-300 tabular-nums">0</div>
+        </div>
+      </div>
+
+      <!-- CENTER SLEIGH TRACK & TIMER / MODE -->
+      <div class="lg:col-span-4 flex flex-col gap-1.5 px-1">
+        <div class="flex items-center justify-between gap-1 text-xs font-black">
+          <div class="flex items-center gap-1.5">
+            <span id="timerText" class="text-yellow-300 tabular-nums text-sm">25s</span>
+            <button id="timerToggleBtn" onclick="toggleTimerEnabled()" class="px-2 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 hover:bg-emerald-500/40 text-[10px] text-emerald-200">
+              TIMER: ON
+            </button>
+          </div>
+          <span id="stealBanner" class="hidden px-2 py-0.5 rounded-full bg-purple-600 text-white text-[10px] animate-bounce">STEAL!</span>
+          <div class="flex rounded-lg bg-slate-950 p-0.5 border border-yellow-400/50">
+            <button id="topBtn2P" onclick="setGameMode('2P')" class="px-2 py-0.5 rounded text-[10px] font-black bg-yellow-400 text-slate-950 transition">2 Teams</button>
+            <button id="topBtn1P" onclick="setGameMode('1P')" class="px-2 py-0.5 rounded text-[10px] font-black text-slate-300 hover:text-white transition">1P Solo</button>
+          </div>
+        </div>
+
+        <!-- Countdown Progress Bar -->
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="timerProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-yellow-400 to-red-500 transition-all duration-200" style="width: 100%;"></div>
+        </div>
+
+        <!-- Race Track to Christmas Tree -->
+        <div class="relative h-8 rounded-lg bg-slate-950 border border-yellow-500/40 px-2 flex items-center overflow-hidden">
+          <div class="w-full h-1 bg-white/15 rounded-full"></div>
+          <!-- Christmas Tree Finish SVG -->
+          <svg viewBox="0 0 40 40" class="w-6 h-6 absolute right-1.5">
+            <polygon points="20,3 6,22 14,22 4,34 36,34 26,22 34,22" fill="#22C55E" />
+            <rect x="17" y="34" width="6" height="5" fill="#92400E" />
+            <circle cx="20" cy="4" r="3" fill="#FACC15" />
+          </svg>
+          <!-- Red Racer -->
+          <div id="redRacerMarker" class="absolute transition-all duration-500 flex items-center gap-0.5 bg-red-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full border border-yellow-300 shadow" style="left: 2%;">
+            P1
+          </div>
+          <!-- Green Racer -->
+          <div id="greenRacerMarker" class="absolute transition-all duration-500 flex items-center gap-0.5 bg-emerald-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full border border-yellow-300 shadow top-3.5" style="left: 2%;">
+            P2
+          </div>
+        </div>
+      </div>
+
+      <!-- GREEN TEAM CARD -->
+      <div id="greenTeamCard" onclick="selectActiveTeam('green')" class="lg:col-span-4 cursor-pointer rounded-xl bg-gradient-to-r from-emerald-800 to-emerald-950 border-2 border-emerald-400/70 px-3 py-2 flex items-center justify-between gap-2 transition">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Antler Pikachu SVG -->
+          <div class="w-11 h-11 rounded-xl bg-yellow-400/20 border border-yellow-300 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 100 100" class="w-9 h-9">
+              <path d="M35 28 L28 8 M28 16 L20 12 M28 20 L36 15" stroke="#B45309" stroke-width="4" stroke-linecap="round" />
+              <path d="M65 28 L72 8 M72 16 L80 12 M72 20 L64 15" stroke="#B45309" stroke-width="4" stroke-linecap="round" />
+              <path d="M22 38 L8 12 L35 28 Z" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
+              <path d="M78 38 L92 12 L65 28 Z" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
+              <circle cx="50" cy="56" r="32" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
+              <circle cx="37" cy="52" r="5" fill="#1E293B" />
+              <circle cx="63" cy="52" r="5" fill="#1E293B" />
+              <circle cx="50" cy="59" r="5.5" fill="#EF4444" stroke="#1E293B" stroke-width="2" />
+              <circle cx="27" cy="64" r="6.5" fill="#EF4444" />
+              <circle cx="73" cy="64" r="6.5" fill="#EF4444" />
+              <path d="M43 68 Q50 74 57 68" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-1.5">
+              <span id="greenTurnBadge" class="hidden text-[10px] font-black bg-yellow-400 text-emerald-950 px-1.5 py-0.5 rounded">TURN</span>
+              <span id="greenStreakText" class="text-xs font-bold text-amber-200">Streak: 0</span>
+              <span id="greenDoubleBadge" class="hidden text-[10px] font-black bg-purple-500 text-white px-1.5 py-0.5 rounded">2X</span>
+            </div>
+            <input id="greenTeamName" type="text" value="Antler Pikachu" onclick="event.stopPropagation()" class="bg-transparent border-b border-dashed border-emerald-300/60 focus:border-yellow-300 focus:outline-none font-black text-sm text-white w-36 sm:w-44 truncate" />
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex flex-col gap-0.5" onclick="event.stopPropagation()">
+            <button onclick="manualAdjustScore('green', 50)" class="px-1.5 py-0.5 text-[10px] font-black bg-yellow-400 text-emerald-950 rounded hover:bg-yellow-300">+50</button>
+            <button onclick="manualAdjustScore('green', -50)" class="px-1.5 py-0.5 text-[10px] font-black bg-black/50 text-emerald-200 rounded hover:bg-black/70">-50</button>
+          </div>
+          <div id="greenScoreText" class="text-2xl sm:text-3xl font-black text-yellow-300 tabular-nums">0</div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN BOOKLET STAGE -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-center relative z-10">
+    <div class="w-full flex flex-col lg:flex-row items-stretch justify-center gap-2">
+
+      <div class="flex-1 max-w-5xl mx-auto w-full">
+
+        <!-- VIEW 1: EMBOSSED COVER -->
+        <section id="coverView" class="book-cover rounded-3xl p-6 sm:p-10 text-center flex flex-col items-center justify-between min-h-[480px]">
+          <div class="w-full flex items-center justify-between text-xs font-black tracking-widest text-yellow-300/90 uppercase">
+            <span>GRADE 2 A1 • WEEK 14</span>
+            <span id="coverModePill" class="px-3 py-1 rounded-full bg-black/40 border border-yellow-400/50">2 TEAMS BATTLE</span>
+          </div>
+
+          <div class="my-3 flex flex-col items-center">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-yellow-300 to-amber-500 p-1.5 shadow-2xl mb-3">
+              <div class="w-full h-full rounded-full bg-red-950 flex items-center justify-center">
+                <svg viewBox="0 0 120 120" class="w-20 h-20">
+                  <path d="M26 46 L10 12 L42 34 Z" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
+                  <path d="M94 46 L110 12 L78 34 Z" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
+                  <circle cx="60" cy="68" r="38" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
+                  <path d="M32 40 Q60 14 88 40 L102 24 Q72 0 38 26 Z" fill="#EF4444" stroke="#1E293B" stroke-width="3.5" />
+                  <rect x="30" y="35" width="60" height="12" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" />
+                  <circle cx="104" cy="24" r="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" />
+                  <circle cx="45" cy="63" r="6" fill="#1E293B" />
+                  <circle cx="75" cy="63" r="6" fill="#1E293B" />
+                  <circle cx="33" cy="77" r="8" fill="#EF4444" />
+                  <circle cx="87" cy="77" r="8" fill="#EF4444" />
+                  <path d="M51 78 Q60 86 69 78" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" />
+                  <polygon points="102,65 92,82 100,82 95,98 112,78 103,78" fill="#FEF08A" stroke="#CA8A04" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight gold-foil-text uppercase leading-tight">
+              Christmas Pikachu<br />Quest Booklet
+            </h1>
+            <p class="text-amber-200 font-bold text-sm sm:text-base mt-1">
+              clock, class, flower, slide, slow &amp; Week 14 Sentences
+            </p>
+          </div>
+
+          <!-- Mode Selector & Easy A1 English Rules -->
+          <div class="w-full max-w-2xl bg-black/45 backdrop-blur-sm border-2 border-yellow-400/50 rounded-2xl p-4 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-black text-yellow-300 uppercase">Choose Mode:</span>
+              <div class="flex rounded-xl bg-slate-900 p-1 border border-yellow-400/50">
+                <button id="coverBtn2P" onclick="setGameMode('2P')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black bg-yellow-400 text-slate-950 transition">
+                  2 Teams Battle
+                </button>
+                <button id="coverBtn1P" onclick="setGameMode('1P')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black text-slate-300 hover:text-white transition">
+                  1P Solo
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-amber-50 text-slate-900 rounded-xl p-3 border-2 border-yellow-400 text-left">
+              <div class="text-xs font-black text-red-800 uppercase tracking-wider mb-2">
+                Easy Rules (Grade 2 A1)
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-extrabold">
+                <div class="bg-white rounded-lg px-3 py-2 border border-amber-300 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center font-black text-xs shrink-0">1</span>
+                  <span>Tap tiles or letters to spell &amp; build sentences.</span>
+                </div>
+                <div class="bg-white rounded-lg px-3 py-2 border border-amber-300 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center font-black text-xs shrink-0">2</span>
+                  <span>Start every sentence with a BIG capital letter!</span>
+                </div>
+                <div class="bg-white rounded-lg px-3 py-2 border border-amber-300 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-xs shrink-0">3</span>
+                  <span>Tap Listen to hear English words &amp; sentences.</span>
+                </div>
+                <div class="bg-white rounded-lg px-3 py-2 border border-amber-300 flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-purple-600 text-white flex items-center justify-center font-black text-xs shrink-0">4</span>
+                  <span>Win points &amp; race to the Christmas Tree!</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openBookletToCategory('ALL')" class="mt-4 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-400 hover:from-yellow-300 hover:to-yellow-200 text-red-950 font-black text-lg sm:text-xl shadow-xl border-2 border-white transform hover:scale-105 transition">
+            OPEN BOOKLET &amp; START
+          </button>
+        </section>
+
+        <!-- VIEW 2: TWO-PAGE QUEST SPREAD -->
+        <section id="spreadView" class="hidden booklet-spread rounded-3xl p-4 sm:p-7 min-h-[480px] flex flex-col justify-between">
+          <div class="hidden lg:block booklet-spine absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 pointer-events-none"></div>
+
+          <!-- Top Page Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-amber-900/20">
+            <div class="flex items-center gap-2">
+              <span id="partBadge" class="px-3 py-1 rounded-full bg-red-800 text-yellow-300 font-black text-xs uppercase tracking-wider">
+                PART A • PHONICS
+              </span>
+              <span id="pageNumberText" class="text-xs sm:text-sm font-black text-amber-900">
+                Page 1 / 23
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="speakCurrentPrompt()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs sm:text-sm shadow flex items-center gap-1.5 transition">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                <span>Listen</span>
+              </button>
+              <button onclick="triggerMysteryBox()" class="px-3 py-1.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-yellow-300 font-black text-xs sm:text-sm shadow transition">
+                Gift Box
+              </button>
+            </div>
+          </div>
+
+          <!-- Two-Column Book Spread -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 my-4 flex-1 items-center">
+
+            <!-- LEFT PAGE: PICTURE & PROMPT -->
+            <div class="flex flex-col items-center justify-center text-center bg-white/75 rounded-2xl p-4 sm:p-5 border-2 border-amber-900/15 shadow-inner h-full">
+              <div id="illustrationBox" class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center mb-3"></div>
+              <div id="promptSubtitle" class="text-xs font-black uppercase tracking-widest text-amber-800 mb-1">
+                SPELL THE WORD
+              </div>
+              <h2 id="promptMainText" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+                Tap letters to spell!
+              </h2>
+            </div>
+
+            <!-- RIGHT PAGE: WORKSPACE -->
+            <div class="flex flex-col justify-between bg-white/85 rounded-2xl p-4 sm:p-5 border-2 border-amber-900/15 shadow-inner h-full gap-4">
+              <div id="workspaceArea" class="flex-1 flex flex-col justify-center gap-4"></div>
+
+              <div id="feedbackBanner" class="hidden rounded-xl px-4 py-2.5 text-center font-black text-sm sm:text-base shadow"></div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-amber-900/15">
+                <button id="clearBtn" onclick="clearCurrentAttempt()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs sm:text-sm transition">
+                  Clear
+                </button>
+                <button id="checkAnswerBtn" onclick="verifyCurrentAttempt()" class="flex-1 py-2.5 px-5 rounded-xl bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-yellow-300 font-black text-sm sm:text-base shadow-lg transition">
+                  CHECK ANSWER
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Page Navigation -->
+          <div class="flex items-center justify-between pt-3 border-t-2 border-amber-900/20">
+            <button onclick="prevPage()" class="px-4 py-2 rounded-xl bg-amber-900/15 hover:bg-amber-900/25 text-amber-950 font-black text-xs sm:text-sm transition">
+              &larr; Prev Page
+            </button>
+            <div id="dotsIndicator" class="hidden sm:flex items-center gap-1 flex-wrap justify-center max-w-md"></div>
+            <button onclick="nextPage()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm shadow transition">
+              Next Page &rarr;
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 3: VICTORY SPREAD -->
+        <section id="victoryView" class="hidden booklet-spread rounded-3xl p-6 sm:p-10 text-center flex flex-col items-center justify-center min-h-[480px] gap-5">
+          <div class="px-4 py-1 rounded-full bg-red-800 text-yellow-300 font-black text-xs uppercase tracking-widest">
+            QUEST COMPLETE
+          </div>
+          <h2 id="victoryHeadline" class="text-3xl sm:text-5xl font-black text-red-900">
+            NORTH POLE CHAMPIONS!
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-xl my-2">
+            <div class="rounded-2xl bg-red-800 text-white p-5 border-4 border-yellow-400 shadow-xl">
+              <div id="vicRedName" class="font-black text-sm text-amber-200 uppercase">Santa Pikachu</div>
+              <div id="vicRedScore" class="text-4xl font-black text-yellow-300 mt-1">0 PTS</div>
+            </div>
+            <div id="vicGreenCard" class="rounded-2xl bg-emerald-800 text-white p-5 border-4 border-yellow-400 shadow-xl">
+              <div id="vicGreenName" class="font-black text-sm text-emerald-200 uppercase">Antler Pikachu</div>
+              <div id="vicGreenScore" class="text-4xl font-black text-yellow-300 mt-1">0 PTS</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-2">
+            <button onclick="playJingleBells()" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow">
+              Play Jingle Bells
+            </button>
+            <button onclick="restartWholeGame()" class="px-6 py-3 rounded-2xl bg-red-700 hover:bg-red-600 text-yellow-300 font-black text-sm sm:text-base shadow">
+              Play Again
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT-EDGE BOOKLET TAB DIVIDERS -->
+      <nav class="flex lg:flex-col justify-center gap-1.5 shrink-0">
+        <button onclick="showCoverPage()" class="px-3 py-2.5 rounded-xl lg:rounded-l-none lg:rounded-r-2xl bg-red-800 hover:bg-red-700 text-yellow-300 font-black text-xs border-2 border-yellow-400/60 shadow text-left transition">
+          COVER
+        </button>
+        <button onclick="openBookletToCategory('ALL')" class="px-3 py-2.5 rounded-xl lg:rounded-l-none lg:rounded-r-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs border-2 border-yellow-200 shadow text-left transition">
+          ALL (23)
+        </button>
+        <button onclick="openBookletToCategory('A')" class="px-3 py-2.5 rounded-xl lg:rounded-l-none lg:rounded-r-2xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs border-2 border-sky-300 shadow text-left transition">
+          PART A
+        </button>
+        <button onclick="openBookletToCategory('BC')" class="px-3 py-2.5 rounded-xl lg:rounded-l-none lg:rounded-r-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs border-2 border-emerald-300 shadow text-left transition">
+          PART B/C
+        </button>
+        <button onclick="openBookletToCategory('D')" class="px-3 py-2.5 rounded-xl lg:rounded-l-none lg:rounded-r-2xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs border-2 border-rose-300 shadow text-left transition">
+          PART D
+        </button>
+        <button onclick="openBookletToCategory('E')" class="px-3 py-2.5 rounded-xl lg:rounded-l-none lg:rounded-r-2xl bg-purple-600 hover:bg-purple-500 text-white font-black text-xs border-2 border-purple-300 shadow text-left transition">
+          PART E
+        </button>
+      </nav>
+
+    </div>
+  </main>
+
+  <!-- BOTTOM CLASSROOM CONTROL DOCK -->
+  <footer class="w-full max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 pt-1 relative z-20">
+    <div class="bg-slate-900/90 backdrop-blur-md border border-yellow-500/40 rounded-2xl px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-black">
+      <div class="flex items-center gap-2 text-amber-200">
+        <span>Christmas Pikachu Quest</span>
+        <span class="text-slate-500">|</span>
+        <span id="footerModeStatus">Mode: 2 Teams Battle</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="switchTurnBtn" onclick="toggleActiveTeam()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black transition">
+          Switch Turn
+        </button>
+        <button id="stealBtn" onclick="activateStealMode()" class="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black transition">
+          Steal (+150)
+        </button>
+        <button onclick="openEditorModal()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black transition">
+          + Add Quest
+        </button>
+        <button onclick="openRulesModal()" class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-white text-amber-950 font-black transition">
+          Rules
+        </button>
+        <button id="soundToggleBtn" onclick="toggleMute()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-yellow-300 transition">
+          Sound: ON
+        </button>
+        <button onclick="openResetModal()" class="px-3 py-1.5 rounded-xl bg-red-800 hover:bg-red-700 text-white transition">
+          Reset
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GRADE 2 A1 RULES MODAL -->
+  <div id="rulesModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-3xl bg-amber-50 border-4 border-yellow-400 p-6 text-slate-900 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xl font-black text-red-800 uppercase">Easy Rules (Grade 2 A1)</h3>
+        <button onclick="closeRulesModal()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 font-black text-xs">X</button>
+      </div>
+      <div class="space-y-2.5 text-sm font-extrabold">
+        <div class="p-3 rounded-xl bg-white border border-amber-300 flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center font-black shrink-0">1</span>
+          <span>Tap tiles or letters to spell &amp; build sentences.</span>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-amber-300 flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center font-black shrink-0">2</span>
+          <span>Start every sentence with a BIG capital letter!</span>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-amber-300 flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black shrink-0">3</span>
+          <span>Tap Listen to hear English words &amp; sentences.</span>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-amber-300 flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-purple-600 text-white flex items-center justify-center font-black shrink-0">4</span>
+          <span>Win points &amp; race to the Christmas Tree! (1P Solo or 2 Teams)</span>
+        </div>
+      </div>
+      <button onclick="closeRulesModal()" class="mt-5 w-full py-3 rounded-xl bg-red-700 hover:bg-red-600 text-yellow-300 font-black text-base shadow">
+        GOT IT! LET'S PLAY
+      </button>
+    </div>
+  </div>
+
+  <!-- TEACHER CUSTOM SENTENCE / WORD MODAL -->
+  <div id="editorModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-3xl bg-slate-900 border-2 border-yellow-400 p-6 text-white shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-black text-yellow-300 uppercase">Add Sentence Quest</h3>
+        <button onclick="closeEditorModal()" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 font-black text-xs">X</button>
+      </div>
+      <p class="text-xs text-slate-300 mb-3">Type an English sentence (first letter will be capitalized automatically).</p>
+      <input id="customSentenceInput" type="text" placeholder="e.g., Yes, he is." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-yellow-400/50 text-white font-bold text-sm focus:outline-none focus:border-yellow-300 mb-4" />
+      <div class="flex gap-3">
+        <button onclick="closeEditorModal()" class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 font-black text-sm">Cancel</button>
+        <button onclick="saveCustomSentenceQuest()" class="flex-1 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-sm">Add Page</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="resetModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="max-w-sm w-full rounded-3xl bg-slate-900 border-2 border-yellow-400 p-6 text-center shadow-2xl">
+      <h3 class="text-xl font-black text-yellow-300 mb-2">Restart Booklet?</h3>
+      <p class="text-sm text-slate-300 mb-5">All scores and streaks will reset to 0.</p>
+      <div class="flex gap-3">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-black text-sm">Cancel</button>
+        <button onclick="restartWholeGame()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-sm">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIFT BOX MODAL -->
+  <div id="mysteryModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="max-w-sm w-full rounded-3xl bg-gradient-to-b from-purple-900 to-slate-950 border-4 border-yellow-400 p-6 text-center shadow-2xl">
+      <div class="text-xs font-black uppercase tracking-widest text-yellow-300 mb-1">CHRISTMAS GIFT BOX</div>
+      <h3 id="mysteryTitle" class="text-2xl font-black text-white mb-2">PIKACHU SURPRISE!</h3>
+      <p id="mysteryDesc" class="text-sm text-amber-200 font-bold mb-5">+100 Bonus Points!</p>
+      <button onclick="closeMysteryModal()" class="w-full py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-base">
+        AWESOME!
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CAPITALIZATION HELPERS (ENSURES EVERY SENTENCE & STARTER TILE CAPS)
+    // =========================================================================
+    function capitalizeFirst(str) {
+      if (!str || typeof str !== 'string') return '';
+      const trimmed = str.trim();
+      return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+    }
+
+    function tokenizeSentenceWithCapitalLead(sentence) {
+      // Splits words and punctuation while preserving contractions like Where's, He's, It's, How's
+      const rawTokens = sentence.trim().match(/[A-Za-z0-9']+|[^\sA-Za-z0-9']/g) || [];
+      return rawTokens.map((tok, idx) => {
+        if (idx === 0 && /^[A-Za-z]/.test(tok)) {
+          return capitalizeFirst(tok);
+        }
+        return tok;
+      });
+    }
+
+    // =========================================================================
+    // 2. INLINE SVG ILLUSTRATIONS
+    // =========================================================================
+    const SVG_ART = {
+      clock: `
+        <svg viewBox="0 0 160 160" class="w-full h-full">
+          <circle cx="80" cy="80" r="64" fill="#EF4444" stroke="#1E293B" stroke-width="5" />
+          <circle cx="80" cy="80" r="50" fill="#FFFFFF" stroke="#1E293B" stroke-width="4" />
+          <circle cx="80" cy="40" r="4" fill="#1E293B" />
+          <circle cx="120" cy="80" r="4" fill="#1E293B" />
+          <circle cx="80" cy="120" r="4" fill="#1E293B" />
+          <circle cx="40" cy="80" r="4" fill="#1E293B" />
+          <line x1="80" y1="80" x2="80" y2="48" stroke="#1E293B" stroke-width="5" stroke-linecap="round" />
+          <line x1="80" y1="80" x2="106" y2="80" stroke="#EF4444" stroke-width="5" stroke-linecap="round" />
+          <circle cx="80" cy="80" r="6" fill="#FACC15" stroke="#1E293B" stroke-width="3" />
+          <path d="M35 24 L20 12 M125 24 L140 12" stroke="#FACC15" stroke-width="7" stroke-linecap="round" />
+        </svg>`,
+      class: `
+        <svg viewBox="0 0 160 160" class="w-full h-full">
+          <rect x="16" y="24" width="128" height="76" rx="8" fill="#15803D" stroke="#78350F" stroke-width="6" />
+          <text x="80" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="24">A B C</text>
+          <rect x="30" y="114" width="42" height="28" rx="4" fill="#F59E0B" stroke="#1E293B" stroke-width="3" />
+          <rect x="88" y="114" width="42" height="28" rx="4" fill="#F59E0B" stroke="#1E293B" stroke-width="3" />
+        </svg>`,
+      flower: `
+        <svg viewBox="0 0 160 160" class="w-full h-full">
+          <line x1="80" y1="80" x2="80" y2="145" stroke="#16A34A" stroke-width="8" stroke-linecap="round" />
+          <ellipse cx="62" cy="118" rx="16" ry="8" transform="rotate(-25 62 118)" fill="#22C55E" stroke="#1E293B" stroke-width="3" />
+          <ellipse cx="98" cy="112" rx="16" ry="8" transform="rotate(25 98 112)" fill="#22C55E" stroke="#1E293B" stroke-width="3" />
+          <circle cx="80" cy="42" r="20" fill="#F43F5E" stroke="#1E293B" stroke-width="3" />
+          <circle cx="112" cy="68" r="20" fill="#F43F5E" stroke="#1E293B" stroke-width="3" />
+          <circle cx="100" cy="102" r="20" fill="#F43F5E" stroke="#1E293B" stroke-width="3" />
+          <circle cx="60" cy="102" r="20" fill="#F43F5E" stroke="#1E293B" stroke-width="3" />
+          <circle cx="48" cy="68" r="20" fill="#F43F5E" stroke="#1E293B" stroke-width="3" />
+          <circle cx="80" cy="74" r="18" fill="#FACC15" stroke="#1E293B" stroke-width="3" />
+        </svg>`,
+      slide: `
+        <svg viewBox="0 0 160 160" class="w-full h-full">
+          <line x1="34" y1="35" x2="34" y2="135" stroke="#1E293B" stroke-width="6" stroke-linecap="round" />
+          <line x1="52" y1="35" x2="52" y2="135" stroke="#1E293B" stroke-width="6" stroke-linecap="round" />
+          <line x1="34" y1="60" x2="52" y2="60" stroke="#1E293B" stroke-width="4" />
+          <line x1="34" y1="85" x2="52" y2="85" stroke="#1E293B" stroke-width="4" />
+          <line x1="34" y1="110" x2="52" y2="110" stroke="#1E293B" stroke-width="4" />
+          <path d="M48 40 Q82 46 104 94 Q118 124 142 126" fill="none" stroke="#3B82F6" stroke-width="14" stroke-linecap="round" />
+          <path d="M48 40 Q82 46 104 94 Q118 124 142 126" fill="none" stroke="#93C5FD" stroke-width="5" stroke-linecap="round" />
+        </svg>`,
+      slow: `
+        <svg viewBox="0 0 160 160" class="w-full h-full">
+          <path d="M24 114 Q80 114 134 114 Q142 104 130 98 L112 96 Q104 54 68 54 Q32 54 24 114 Z" fill="#22C55E" stroke="#1E293B" stroke-width="4" />
+          <circle cx="70" cy="84" r="22" fill="#F59E0B" stroke="#1E293B" stroke-width="4" />
+          <circle cx="70" cy="84" r="10" fill="none" stroke="#1E293B" stroke-width="3" />
+          <circle cx="126" cy="92" r="4" fill="#1E293B" />
+          <text x="80" y="34" text-anchor="middle" fill="#B45309" font-family="Fredoka, sans-serif" font-weight="700" font-size="22">SLOW</text>
+        </svg>`,
+      bus: `
+        <svg viewBox="0 0 160 160" class="w-full h-full">
+          <rect x="18" y="42" width="124" height="68" rx="14" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
+          <rect x="28" y="54" width="24" height="22" rx="4" fill="#BAE6FD" stroke="#1E293B" stroke-width="3" />
+          <rect x="60" y="54" width="24" height="22" rx="4" fill="#BAE6FD" stroke="#1E293B" stroke-width="3" />
+          <rect x="92" y="54" width="38" height="22" rx="4" fill="#BAE6FD" stroke="#1E293B" stroke-width="3" />
+          <circle cx="46" cy="112" r="14" fill="#1E293B" />
+          <circle cx="46" cy="112" r="6" fill="#CBD5E1" />
+          <circle cx="114" cy="112" r="14" fill="#1E293B" />
+          <circle cx="114" cy="112" r="6" fill="#CBD5E1" />
+        </svg>`,
+      gym: `
+        <svg viewBox="0 0 160 160" class="w-full h-full">
+          <polygon points="80,20 18,62 142,62" fill="#EF4444" stroke="#1E293B" stroke-width="4" />
+          <rect x="28" y="62" width="104" height="72" fill="#FEF3C7" stroke="#1E293B" stroke-width="4" />
+          <text x="80" y="88" text-anchor="middle" fill="#991B1B" font-family="Fredoka, sans-serif" font-weight="700" font-size="20">GYM</text>
+          <circle cx="80" cy="112" r="14" fill="#F97316" stroke="#1E293B" stroke-width="3" />
+          <path d="M66 112 L94 112 M80 98 L80 126" stroke="#1E293B" stroke-width="2" />
+        </svg>`,
+      store: `
+        <svg viewBox="0 0 160 160" class="w-full h-full">
+          <rect x="24" y="58" width="112" height="76" fill="#DBEAFE" stroke="#1E293B" stroke-width="4" />
+          <polygon points="18,58 142,58 132,32 28,32" fill="#3B82F6" stroke="#1E293B" stroke-width="4" />
+          <text x="80" y="50" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">STORE</text>
+          <rect x="64" y="88" width="32" height="46" fill="#FACC15" stroke="#1E293B" stroke-width="3" />
+        </svg>`,
+      schoolMap: `
+        <svg viewBox="0 0 160 160" class="w-full h-full">
+          <rect x="12" y="24" width="60" height="48" rx="6" fill="#FCA5A5" stroke="#1E293B" stroke-width="3" />
+          <text x="42" y="52" text-anchor="middle" fill="#7F1D1D" font-family="Fredoka, sans-serif" font-weight="700" font-size="11">LUNCHROOM</text>
+          <rect x="12" y="96" width="60" height="48" rx="6" fill="#93C5FD" stroke="#1E293B" stroke-width="3" />
+          <text x="42" y="124" text-anchor="middle" fill="#1E3A8A" font-family="Fredoka, sans-serif" font-weight="700" font-size="11">ART ROOM</text>
+          <rect x="88" y="24" width="60" height="48" rx="6" fill="#FDE047" stroke="#1E293B" stroke-width="3" />
+          <text x="118" y="52" text-anchor="middle" fill="#713F12" font-family="Fredoka, sans-serif" font-weight="700" font-size="12">GYM</text>
+          <rect x="88" y="96" width="60" height="48" rx="6" fill="#86EFAC" stroke="#1E293B" stroke-width="3" />
+          <text x="118" y="124" text-anchor="middle" fill="#14532D" font-family="Fredoka, sans-serif" font-weight="700" font-size="12">OFFICE</text>
+          <line x1="12" y1="84" x2="148" y2="84" stroke="#64748B" stroke-width="4" stroke-dasharray="6 4" />
+        </svg>`
+    };
+
+    // =========================================================================
+    // 3. COMPLETE WEEK 14 QUIZ & PHONICS QUESTION BANK (PROPER CAPITALIZATION)
+    // =========================================================================
+    const ALL_QUESTS = [
+      // --- PART A: PHONICS & SPELLING ---
+      {
+        part: 'A',
+        partLabel: 'PART A • PHONICS SPELLING',
+        type: 'SPELL',
+        art: 'clock',
+        subtitle: 'CL- WORD',
+        prompt: 'Spell the word for the picture.',
+        speechText: 'clock',
+        answerWord: 'clock',
+        decoys: ['s', 'f', 'w']
+      },
+      {
+        part: 'A',
+        partLabel: 'PART A • PHONICS SPELLING',
+        type: 'SPELL',
+        art: 'class',
+        subtitle: 'CL- WORD',
+        prompt: 'Spell the word for the picture.',
+        speechText: 'class',
+        answerWord: 'class',
+        decoys: ['o', 'k', 'l']
+      },
+      {
+        part: 'A',
+        partLabel: 'PART A • PHONICS SPELLING',
+        type: 'SPELL',
+        art: 'flower',
+        subtitle: 'FL- WORD',
+        prompt: 'Spell the word for the picture.',
+        speechText: 'flower',
+        answerWord: 'flower',
+        decoys: ['c', 's', 'a']
+      },
+      {
+        part: 'A',
+        partLabel: 'PART A • PHONICS SPELLING',
+        type: 'SPELL',
+        art: 'slide',
+        subtitle: 'SL- WORD',
+        prompt: 'Spell the word for the picture.',
+        speechText: 'slide',
+        answerWord: 'slide',
+        decoys: ['c', 'o', 'w']
+      },
+      {
+        part: 'A',
+        partLabel: 'PART A • PHONICS SPELLING',
+        type: 'SPELL',
+        art: 'slow',
+        subtitle: 'SL- WORD',
+        prompt: 'Spell the word for the picture.',
+        speechText: 'slow',
+        answerWord: 'slow',
+        decoys: ['c', 'k', 'e']
+      },
+
+      // --- PART B & C: LOOK & JUDGE ---
+      {
+        part: 'BC',
+        partLabel: 'PART B/C • LOOK & JUDGE',
+        type: 'JUDGE',
+        art: 'clock',
+        subtitle: 'YES OR NO?',
+        prompt: 'It is a clock.',
+        speechText: 'It is a clock.',
+        correctBool: true
+      },
+      {
+        part: 'BC',
+        partLabel: 'PART B/C • LOOK & JUDGE',
+        type: 'JUDGE',
+        art: 'slide',
+        subtitle: 'YES OR NO?',
+        prompt: 'It is a flower.',
+        speechText: 'It is a flower.',
+        correctBool: false
+      },
+      {
+        part: 'BC',
+        partLabel: 'PART B/C • LOOK & JUDGE',
+        type: 'JUDGE',
+        art: 'bus',
+        subtitle: 'YES OR NO?',
+        prompt: "He's going to school by bus.",
+        speechText: "He's going to school by bus.",
+        correctBool: true
+      },
+      {
+        part: 'BC',
+        partLabel: 'PART B/C • LOOK & JUDGE',
+        type: 'JUDGE',
+        art: 'slow',
+        subtitle: 'YES OR NO?',
+        prompt: 'The turtle is slow.',
+        speechText: 'The turtle is slow.',
+        correctBool: true
+      },
+      {
+        part: 'BC',
+        partLabel: 'PART B/C • LOOK & JUDGE',
+        type: 'JUDGE',
+        art: 'schoolMap',
+        subtitle: 'LOOK AT THE MAP',
+        prompt: 'The lunchroom is across from the art room.',
+        speechText: 'The lunchroom is across from the art room.',
+        correctBool: true
+      },
+      {
+        part: 'BC',
+        partLabel: 'PART B/C • LOOK & JUDGE',
+        type: 'JUDGE',
+        art: 'gym',
+        subtitle: 'YES OR NO?',
+        prompt: "He's going to the store.",
+        speechText: "He's going to the store.",
+        correctBool: false
+      },
+
+      // --- PART D: UNSCRAMBLE ALL 7 SENTENCES (CAPITALIZED FIRST TILE) ---
+      {
+        part: 'D',
+        partLabel: 'PART D • SENTENCE BUILDER (1/7)',
+        type: 'UNSCRAMBLE',
+        art: 'store',
+        subtitle: 'START WITH A CAPITAL LETTER',
+        prompt: 'Build the question.',
+        speechText: "Where's he going?",
+        targetTokens: ["Where's", 'he', 'going', '?']
+      },
+      {
+        part: 'D',
+        partLabel: 'PART D • SENTENCE BUILDER (2/7)',
+        type: 'UNSCRAMBLE',
+        art: 'store',
+        subtitle: 'START WITH A CAPITAL LETTER',
+        prompt: 'Build the sentence.',
+        speechText: "He's going to the store.",
+        targetTokens: ["He's", 'going', 'to', 'the', 'store', '.']
+      },
+      {
+        part: 'D',
+        partLabel: 'PART D • SENTENCE BUILDER (3/7)',
+        type: 'UNSCRAMBLE',
+        art: 'gym',
+        subtitle: 'START WITH A CAPITAL LETTER',
+        prompt: 'Build the sentence.',
+        speechText: "It's next to the gym.",
+        targetTokens: ["It's", 'next', 'to', 'the', 'gym', '.']
+      },
+      {
+        part: 'D',
+        partLabel: 'PART D • SENTENCE BUILDER (4/7)',
+        type: 'UNSCRAMBLE',
+        art: 'bus',
+        subtitle: 'START WITH A CAPITAL LETTER',
+        prompt: 'Build the question.',
+        speechText: "How's he going?",
+        targetTokens: ["How's", 'he', 'going', '?']
+      },
+      {
+        part: 'D',
+        partLabel: 'PART D • SENTENCE BUILDER (5/7)',
+        type: 'UNSCRAMBLE',
+        art: 'bus',
+        subtitle: 'START WITH A CAPITAL LETTER',
+        prompt: 'Build the sentence.',
+        speechText: "He's by bus.",
+        targetTokens: ["He's", 'by', 'bus', '.']
+      },
+      {
+        part: 'D',
+        partLabel: 'PART D • SENTENCE BUILDER (6/7)',
+        type: 'UNSCRAMBLE',
+        art: 'schoolMap',
+        subtitle: 'START WITH A CAPITAL LETTER',
+        prompt: 'Build the question.',
+        speechText: 'Are they going to the office?',
+        targetTokens: ['Are', 'they', 'going', 'to', 'the', 'office', '?']
+      },
+      {
+        part: 'D',
+        partLabel: 'PART D • SENTENCE BUILDER (7/7)',
+        type: 'UNSCRAMBLE',
+        art: 'schoolMap',
+        subtitle: 'START WITH A CAPITAL LETTER',
+        prompt: 'Build the sentence.',
+        speechText: 'The lunchroom is across from the art room.',
+        targetTokens: ['The', 'lunchroom', 'is', 'across', 'from', 'the', 'art', 'room', '.']
+      },
+
+      // --- PART E: MULTIPLE CHOICE ---
+      {
+        part: 'E',
+        partLabel: 'PART E • CHOOSE ONE',
+        type: 'CHOICE',
+        art: 'bus',
+        subtitle: 'QUESTION WORD',
+        prompt: "A: _____ he going?  B: He's by bus.",
+        speechText: "How's he going? He's by bus.",
+        choices: ["Where's", "How's", "What's"],
+        correctChoice: "How's"
+      },
+      {
+        part: 'E',
+        partLabel: 'PART E • CHOOSE ONE',
+        type: 'CHOICE',
+        art: 'schoolMap',
+        subtitle: 'PLACE PHRASE',
+        prompt: 'The lunchroom is _____ the art room.',
+        speechText: 'The lunchroom is across from the art room.',
+        choices: ['across from', 'by bus', 'going to'],
+        correctChoice: 'across from'
+      },
+      {
+        part: 'E',
+        partLabel: 'PART E • CHOOSE ONE',
+        type: 'CHOICE',
+        art: 'schoolMap',
+        subtitle: 'SHORT ANSWER',
+        prompt: 'Are they going to the office?',
+        speechText: 'Yes, they are.',
+        choices: ['Yes, they are.', 'Yes, he is.', 'No, it isn’t.'],
+        correctChoice: 'Yes, they are.'
+      },
+      {
+        part: 'E',
+        partLabel: 'PART E • CHOOSE ONE',
+        type: 'CHOICE',
+        art: 'flower',
+        subtitle: 'FL- SOUND',
+        prompt: 'Same start sound as "flower":',
+        speechText: 'flower, fly',
+        choices: ['clock', 'fly', 'slide'],
+        correctChoice: 'fly'
+      },
+      {
+        part: 'E',
+        partLabel: 'PART E • CHOOSE ONE',
+        type: 'CHOICE',
+        art: 'slide',
+        subtitle: 'SL- SOUND',
+        prompt: 'Same start sound as "slide":',
+        speechText: 'slide, slow',
+        choices: ['slow', 'class', 'flower'],
+        correctChoice: 'slow'
+      }
+    ];
+
+    // =========================================================================
+    // 4. STATE & AUDIO
+    // =========================================================================
+    let gameMode = '2P';
+    let activeTeam = 'red';
+    let scores = { red: 0, green: 0 };
+    let streaks = { red: 0, green: 0 };
+    let doubleBuff = { red: false, green: false };
+    let isStealChance = false;
+
+    let filteredQuests = [...ALL_QUESTS];
+    let currentIndex = 0;
+    let isPageSolved = false;
+    let isMuted = false;
+
+    const TIME_LIMIT = 25;
+    let timerEnabled = true;
+    let secondsRemaining = TIME_LIMIT;
+    let timerInterval = null;
+
+    let selectedSlotItems = [];
+    let poolTiles = [];
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (isMuted) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'click') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.07);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'flip') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.14);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'correct') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + idx * 0.08);
+            g.gain.setValueAtTime(0.18, now + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.start(now + idx * 0.08);
+            o.stop(now + idx * 0.08 + 0.26);
+          });
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.28);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        }
+      } catch (e) {}
+    }
+
+    function playJingleBells() {
+      if (isMuted) return;
+      try {
+        const ctx = getAudioCtx();
+        const E5 = 659.25, G5 = 783.99, C5 = 523.25, D5 = 587.33;
+        const melody = [
+          [E5, 0.2], [E5, 0.2], [E5, 0.4],
+          [E5, 0.2], [E5, 0.2], [E5, 0.4],
+          [E5, 0.2], [G5, 0.2], [C5, 0.3], [D5, 0.15], [E5, 0.6]
+        ];
+        let t = ctx.currentTime + 0.05;
+        melody.forEach(([freq, dur]) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.2, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+          t += dur + 0.04;
+        });
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (isMuted || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(capitalizeFirst(text));
+      utter.lang = 'en-US';
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrentPrompt() {
+      const q = filteredQuests[currentIndex];
+      if (q) speakText(q.speechText);
+    }
+
+    // =========================================================================
+    // 5. GAME MODE, SCOREBOARD & NAVIGATION
+    // =========================================================================
+    function setGameMode(mode) {
+      gameMode = mode;
+      playSound('click');
+
+      const is1P = mode === '1P';
+      document.getElementById('topBtn1P').className = is1P
+        ? 'px-2 py-0.5 rounded text-[10px] font-black bg-emerald-400 text-slate-950 transition'
+        : 'px-2 py-0.5 rounded text-[10px] font-black text-slate-300 hover:text-white transition';
+      document.getElementById('topBtn2P').className = !is1P
+        ? 'px-2 py-0.5 rounded text-[10px] font-black bg-yellow-400 text-slate-950 transition'
+        : 'px-2 py-0.5 rounded text-[10px] font-black text-slate-300 hover:text-white transition';
+
+      document.getElementById('coverBtn1P').className = is1P
+        ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black bg-emerald-400 text-slate-950 transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black text-slate-300 hover:text-white transition';
+      document.getElementById('coverBtn2P').className = !is1P
+        ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black bg-yellow-400 text-slate-950 transition'
+        : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black text-slate-300 hover:text-white transition';
+
+      document.getElementById('coverModePill').textContent = is1P ? '1P SOLO' : '2 TEAMS BATTLE';
+      document.getElementById('footerModeStatus').textContent = is1P ? 'Mode: 1P Solo' : 'Mode: 2 Teams Battle';
+
+      const greenCard = document.getElementById('greenTeamCard');
+      const switchBtn = document.getElementById('switchTurnBtn');
+      const stealBtn = document.getElementById('stealBtn');
+      const redInput = document.getElementById('redTeamName');
+
+      if (is1P) {
+        activeTeam = 'red';
+        isStealChance = false;
+        document.getElementById('stealBanner').classList.add('hidden');
+        greenCard.classList.add('hidden');
+        switchBtn.classList.add('hidden');
+        stealBtn.classList.add('hidden');
+        if (redInput.value === 'Santa Pikachu') redInput.value = 'Pikachu Solo';
+      } else {
+        greenCard.classList.remove('hidden');
+        switchBtn.classList.remove('hidden');
+        stealBtn.classList.remove('hidden');
+        if (redInput.value === 'Pikachu Solo') redInput.value = 'Santa Pikachu';
+      }
+
+      updateScoreboardUI();
+    }
+
+    function selectActiveTeam(team) {
+      activeTeam = gameMode === '1P' ? 'red' : team;
+      playSound('click');
+      updateScoreboardUI();
+    }
+
+    function toggleActiveTeam() {
+      if (gameMode === '1P') return;
+      activeTeam = activeTeam === 'red' ? 'green' : 'red';
+      isStealChance = false;
+      document.getElementById('stealBanner').classList.add('hidden');
+      playSound('click');
+      updateScoreboardUI();
+    }
+
+    function activateStealMode() {
+      if (gameMode === '1P') return;
+      activeTeam = activeTeam === 'red' ? 'green' : 'red';
+      isStealChance = true;
+      document.getElementById('stealBanner').classList.remove('hidden');
+      playSound('click');
+      updateScoreboardUI();
+    }
+
+    function manualAdjustScore(team, delta) {
+      scores[team] = Math.max(0, scores[team] + delta);
+      playSound('click');
+      updateScoreboardUI();
+    }
+
+    function updateScoreboardUI() {
+      document.getElementById('redScoreText').textContent = scores.red;
+      document.getElementById('greenScoreText').textContent = scores.green;
+      document.getElementById('redStreakText').textContent = `Streak: ${streaks.red}`;
+      document.getElementById('greenStreakText').textContent = `Streak: ${streaks.green}`;
+
+      document.getElementById('redDoubleBadge').classList.toggle('hidden', !doubleBuff.red);
+      document.getElementById('greenDoubleBadge').classList.toggle('hidden', !doubleBuff.green);
+
+      const redCard = document.getElementById('redTeamCard');
+      const greenCard = document.getElementById('greenTeamCard');
+      const redTurn = document.getElementById('redTurnBadge');
+      const greenTurn = document.getElementById('greenTurnBadge');
+
+      if (gameMode === '1P' || activeTeam === 'red') {
+        redCard.classList.add('active-team-ring');
+        greenCard.classList.remove('active-team-ring');
+        redTurn.classList.remove('hidden');
+        greenTurn.classList.add('hidden');
+      } else {
+        greenCard.classList.add('active-team-ring');
+        redCard.classList.remove('active-team-ring');
+        greenTurn.classList.remove('hidden');
+        redTurn.classList.add('hidden');
+      }
+
+      const maxPts = 1800;
+      const redPct = Math.min(84, Math.max(2, (scores.red / maxPts) * 82 + 2));
+      const greenPct = Math.min(84, Math.max(2, (scores.green / maxPts) * 82 + 2));
+      document.getElementById('redRacerMarker').style.left = `${redPct}%`;
+      document.getElementById('greenRacerMarker').style.left = `${greenPct}%`;
+      document.getElementById('greenRacerMarker').classList.toggle('hidden', gameMode === '1P');
+    }
+
+    function showCoverPage() {
+      clearInterval(timerInterval);
+      playSound('flip');
+      document.getElementById('coverView').classList.remove('hidden');
+      document.getElementById('spreadView').classList.add('hidden');
+      document.getElementById('victoryView').classList.add('hidden');
+    }
+
+    function openBookletToCategory(cat) {
+      playSound('flip');
+      filteredQuests = cat === 'ALL' ? [...ALL_QUESTS] : ALL_QUESTS.filter(q => q.part === cat);
+      currentIndex = 0;
+      document.getElementById('coverView').classList.add('hidden');
+      document.getElementById('victoryView').classList.add('hidden');
+      document.getElementById('spreadView').classList.remove('hidden');
+      renderCurrentPage();
+    }
+
+    function prevPage() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        playSound('flip');
+        renderCurrentPage();
+      } else {
+        showCoverPage();
+      }
+    }
+
+    function nextPage() {
+      if (currentIndex + 1 < filteredQuests.length) {
+        if (gameMode === '2P' && isPageSolved) {
+          activeTeam = activeTeam === 'red' ? 'green' : 'red';
+        }
+        currentIndex++;
+        playSound('flip');
+        renderCurrentPage();
+      } else {
+        showVictoryPage();
+      }
+    }
+
+    function showVictoryPage() {
+      clearInterval(timerInterval);
+      playJingleBells();
+      document.getElementById('coverView').classList.add('hidden');
+      document.getElementById('spreadView').classList.add('hidden');
+      document.getElementById('victoryView').classList.remove('hidden');
+
+      const redName = capitalizeFirst(document.getElementById('redTeamName').value || 'Santa Pikachu');
+      const greenName = capitalizeFirst(document.getElementById('greenTeamName').value || 'Antler Pikachu');
+
+      document.getElementById('vicRedName').textContent = redName;
+      document.getElementById('vicRedScore').textContent = `${scores.red} PTS`;
+      document.getElementById('vicGreenName').textContent = greenName;
+      document.getElementById('vicGreenScore').textContent = `${scores.green} PTS`;
+
+      const vicGreenCard = document.getElementById('vicGreenCard');
+      const headline = document.getElementById('victoryHeadline');
+
+      if (gameMode === '1P') {
+        vicGreenCard.classList.add('hidden');
+        headline.textContent = `GREAT JOB, ${redName}!`;
+      } else {
+        vicGreenCard.classList.remove('hidden');
+        if (scores.red > scores.green) {
+          headline.textContent = `${redName} Wins!`;
+        } else if (scores.green > scores.red) {
+          headline.textContent = `${greenName} Wins!`;
+        } else {
+          headline.textContent = 'Tie Game! Both Teams Win!';
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERING PAGES & CAPITALIZED SENTENCE TILES
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderCurrentPage() {
+      const spread = document.getElementById('spreadView');
+      spread.classList.remove('page-flip-anim');
+      void spread.offsetWidth;
+      spread.classList.add('page-flip-anim');
+
+      isPageSolved = false;
+      isStealChance = false;
+      document.getElementById('stealBanner').classList.add('hidden');
+      document.getElementById('feedbackBanner').classList.add('hidden');
+
+      const q = filteredQuests[currentIndex];
+      document.getElementById('partBadge').textContent = q.partLabel;
+      document.getElementById('pageNumberText').textContent = `Page ${currentIndex + 1} / ${filteredQuests.length}`;
+      document.getElementById('illustrationBox').innerHTML = SVG_ART[q.art] || SVG_ART.clock;
+      document.getElementById('promptSubtitle').textContent = q.subtitle;
+      document.getElementById('promptMainText').textContent = capitalizeFirst(q.prompt);
+
+      const dotsEl = document.getElementById('dotsIndicator');
+      dotsEl.innerHTML = filteredQuests.map((_, i) => `
+        <button onclick="jumpToPage(${i})" class="w-2.5 h-2.5 rounded-full transition ${i === currentIndex ? 'bg-red-700 scale-125' : 'bg-amber-900/25 hover:bg-amber-900/50'}"></button>
+      `).join('');
+
+      const workspace = document.getElementById('workspaceArea');
+      const clearBtn = document.getElementById('clearBtn');
+      const checkBtn = document.getElementById('checkAnswerBtn');
+
+      if (q.type === 'SPELL') {
+        clearBtn.classList.remove('hidden');
+        checkBtn.classList.remove('hidden');
+        selectedSlotItems = new Array(q.answerWord.length).fill(null);
+        const letters = [...q.answerWord.split(''), ...q.decoys];
+        poolTiles = shuffleArray(letters).map((ch, idx) => ({ id: idx, label: ch, used: false }));
+        renderSlotAndPoolWorkspace(true);
+      } else if (q.type === 'UNSCRAMBLE') {
+        clearBtn.classList.remove('hidden');
+        checkBtn.classList.remove('hidden');
+        selectedSlotItems = [];
+        // Ensure the sentence starter word keeps its leading capital letter, while inner words stay lowercase
+        const normalizedTokens = q.targetTokens.map((tok, idx) => {
+          if (idx === 0 && /^[A-Za-z]/.test(tok)) return capitalizeFirst(tok);
+          return /^[A-Za-z']+$/.test(tok) ? tok.toLowerCase() : tok;
+        });
+        q.targetTokens = normalizedTokens;
+        poolTiles = shuffleArray(normalizedTokens).map((tok, idx) => ({
+          id: idx,
+          label: tok,
+          used: false
+        }));
+        renderSlotAndPoolWorkspace(false);
+      } else if (q.type === 'JUDGE') {
+        clearBtn.classList.add('hidden');
+        checkBtn.classList.add('hidden');
+        workspace.innerHTML = `
+          <div class="grid grid-cols-2 gap-4">
+            <button onclick="submitJudgeAnswer(true)" class="py-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-2xl shadow-lg border-b-4 border-emerald-900 active:translate-y-1 transition">
+              YES
+            </button>
+            <button onclick="submitJudgeAnswer(false)" class="py-6 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-black text-2xl shadow-lg border-b-4 border-rose-900 active:translate-y-1 transition">
+              NO
+            </button>
+          </div>
+        `;
+      } else if (q.type === 'CHOICE') {
+        clearBtn.classList.add('hidden');
+        checkBtn.classList.add('hidden');
+        workspace.innerHTML = `
+          <div class="flex flex-col gap-3">
+            ${q.choices.map((choice, idx) => `
+              <button onclick="submitChoiceAnswer(${idx})" class="w-full py-3.5 px-5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-slate-900 font-black text-lg border-2 border-amber-500 shadow text-left flex items-center gap-3 transition">
+                <span class="w-8 h-8 rounded-full bg-red-700 text-yellow-300 flex items-center justify-center text-sm font-black shrink-0">${String.fromCharCode(65 + idx)}</span>
+                <span>${choice}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      updateScoreboardUI();
+      startPageTimer();
+    }
+
+    function jumpToPage(idx) {
+      currentIndex = idx;
+      playSound('flip');
+      renderCurrentPage();
+    }
+
+    function renderSlotAndPoolWorkspace(isLetterSpelling) {
+      const workspace = document.getElementById('workspaceArea');
+
+      let slotsHtml = '';
+      if (isLetterSpelling) {
+        slotsHtml = `
+          <div class="flex flex-wrap items-center justify-center gap-2 min-h-[60px] p-3 rounded-2xl bg-amber-100/80 border-2 border-dashed border-amber-600">
+            ${selectedSlotItems.map((tileObj, slotIdx) => `
+              <button onclick="removeFromSlot(${slotIdx}, true)" class="w-11 h-12 sm:w-12 sm:h-14 rounded-xl font-black text-2xl lowercase flex items-center justify-center transition ${
+                tileObj
+                  ? 'bg-red-700 text-yellow-300 shadow-md border-2 border-yellow-400'
+                  : 'bg-white text-slate-300 border-2 border-amber-300'
+              }">
+                ${tileObj ? tileObj.label : '_'}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        slotsHtml = `
+          <div class="flex flex-wrap items-center justify-center gap-2 min-h-[72px] p-3 rounded-2xl bg-amber-100/80 border-2 border-dashed border-amber-600">
+            ${
+              selectedSlotItems.length === 0
+                ? '<span class="text-sm font-bold text-amber-800/60">Tap word tiles below...</span>'
+                : selectedSlotItems.map((tileObj, slotIdx) => `
+                    <button onclick="removeFromSlot(${slotIdx}, false)" class="px-3.5 py-2 rounded-xl bg-red-700 text-yellow-300 font-black text-base sm:text-lg shadow border-2 border-yellow-400">
+                      ${tileObj.label}
+                    </button>
+                  `).join('')
+            }
+          </div>
+        `;
+      }
+
+      const poolHtml = `
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          ${poolTiles.map(tile => `
+            <button
+              onclick="selectPoolTile(${tile.id}, ${isLetterSpelling})"
+              ${tile.used ? 'disabled' : ''}
+              class="${isLetterSpelling ? 'w-11 h-12 sm:w-12 sm:h-14 text-xl lowercase' : 'px-4 py-2.5 text-base sm:text-lg'} rounded-xl font-black transition ${
+                tile.used
+                  ? 'bg-slate-200 text-slate-400 opacity-40 cursor-not-allowed'
+                  : 'word-tile bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-amber-600'
+              }">
+              ${tile.label}
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      workspace.innerHTML = slotsHtml + poolHtml;
+    }
+
+    function selectPoolTile(tileId, isLetterSpelling) {
+      if (isPageSolved) return;
+      const tile = poolTiles.find(t => t.id === tileId);
+      if (!tile || tile.used) return;
+
+      if (isLetterSpelling) {
+        const emptyIdx = selectedSlotItems.findIndex(item => item === null);
+        if (emptyIdx === -1) return;
+        selectedSlotItems[emptyIdx] = tile;
+      } else {
+        selectedSlotItems.push(tile);
+      }
+
+      tile.used = true;
+      playSound('click');
+      renderSlotAndPoolWorkspace(isLetterSpelling);
+    }
+
+    function removeFromSlot(slotIdx, isLetterSpelling) {
+      if (isPageSolved) return;
+      if (isLetterSpelling) {
+        const tile = selectedSlotItems[slotIdx];
+        if (!tile) return;
+        tile.used = false;
+        selectedSlotItems[slotIdx] = null;
+      } else {
+        const [removed] = selectedSlotItems.splice(slotIdx, 1);
+        if (removed) removed.used = false;
+      }
+      playSound('click');
+      renderSlotAndPoolWorkspace(isLetterSpelling);
+    }
+
+    function clearCurrentAttempt() {
+      if (isPageSolved) return;
+      const q = filteredQuests[currentIndex];
+      poolTiles.forEach(t => (t.used = false));
+      if (q.type === 'SPELL') {
+        selectedSlotItems = new Array(q.answerWord.length).fill(null);
+        renderSlotAndPoolWorkspace(true);
+      } else if (q.type === 'UNSCRAMBLE') {
+        selectedSlotItems = [];
+        renderSlotAndPoolWorkspace(false);
+      }
+      document.getElementById('feedbackBanner').classList.add('hidden');
+      playSound('click');
+    }
+
+    // =========================================================================
+    // 7. ANSWER CHECKING & SCORING
+    // =========================================================================
+    function formatSentenceFromTokens(tokens) {
+      const joined = tokens.join(' ').replace(/\s+([.?!,])/g, '$1');
+      return capitalizeFirst(joined);
+    }
+
+    function verifyCurrentAttempt() {
+      if (isPageSolved) return;
+      const q = filteredQuests[currentIndex];
+
+      if (q.type === 'SPELL') {
+        if (selectedSlotItems.includes(null)) {
+          showFeedback(false, 'Fill all letter boxes first!');
+          return;
+        }
+        const built = selectedSlotItems.map(t => t.label).join('').toLowerCase();
+        if (built === q.answerWord.toLowerCase()) {
+          handleCorrectAnswer(`Great! "${q.answerWord}"`);
+        } else {
+          handleWrongAnswer('Try again!');
+        }
+      } else if (q.type === 'UNSCRAMBLE') {
+        if (selectedSlotItems.length !== q.targetTokens.length) {
+          showFeedback(false, 'Use all word tiles!');
+          return;
+        }
+        const userTokens = selectedSlotItems.map(t => t.label);
+        const firstTok = userTokens[0] || '';
+        const hasCapitalStart = /^[A-Z]/.test(firstTok);
+        const built = formatSentenceFromTokens(userTokens);
+        const target = formatSentenceFromTokens(q.targetTokens);
+
+        if (!hasCapitalStart) {
+          handleWrongAnswer('Remember to start with a CAPITAL letter!');
+          return;
+        }
+        if (built === target) {
+          handleCorrectAnswer(`Great! "${target}"`);
+        } else {
+          handleWrongAnswer('Check the word order!');
+        }
+      }
+    }
+
+    function submitJudgeAnswer(userBool) {
+      if (isPageSolved) return;
+      const q = filteredQuests[currentIndex];
+      if (userBool === q.correctBool) {
+        handleCorrectAnswer(`Yes! "${capitalizeFirst(q.prompt)}"`);
+      } else {
+        handleWrongAnswer('Try again!');
+      }
+    }
+
+    function submitChoiceAnswer(choiceIdx) {
+      if (isPageSolved) return;
+      const q = filteredQuests[currentIndex];
+      const chosen = q.choices[choiceIdx];
+      if (chosen === q.correctChoice) {
+        handleCorrectAnswer(`Great! "${chosen}"`);
+      } else {
+        handleWrongAnswer('Try again!');
+      }
+    }
+
+    function handleCorrectAnswer(msg) {
+      isPageSolved = true;
+      clearInterval(timerInterval);
+      playSound('correct');
+      triggerThunderEffect();
+      speakCurrentPrompt();
+
+      let pts = isStealChance ? 150 : 100;
+      if (timerEnabled && secondsRemaining >= 15) {
+        pts += 50;
+      }
+      if (doubleBuff[activeTeam]) {
+        pts *= 2;
+        doubleBuff[activeTeam] = false;
+      }
+
+      scores[activeTeam] += pts;
+      streaks[activeTeam] += 1;
+      isStealChance = false;
+      document.getElementById('stealBanner').classList.add('hidden');
+      document.getElementById('checkAnswerBtn').classList.add('hidden');
+
+      const teamLabel = capitalizeFirst(document.getElementById(activeTeam === 'red' ? 'redTeamName' : 'greenTeamName').value);
+      showFeedback(true, `${teamLabel} +${pts} PTS! ${msg}`);
+      updateScoreboardUI();
+    }
+
+    function handleWrongAnswer(msg) {
+      playSound('wrong');
+      scores[activeTeam] = Math.max(0, scores[activeTeam] - 50);
+      streaks[activeTeam] = 0;
+      showFeedback(false, `-50 PTS! ${msg}`);
+      updateScoreboardUI();
+    }
+
+    function showFeedback(isSuccess, text) {
+      const banner = document.getElementById('feedbackBanner');
+      banner.textContent = text;
+      banner.className = isSuccess
+        ? 'rounded-xl px-4 py-2.5 text-center font-black text-sm sm:text-base bg-emerald-700 text-yellow-200 border-2 border-yellow-300 shadow'
+        : 'rounded-xl px-4 py-2.5 text-center font-black text-sm sm:text-base bg-rose-700 text-white border-2 border-rose-300 shadow';
+      banner.classList.remove('hidden');
+    }
+
+    function triggerThunderEffect() {
+      const overlay = document.getElementById('lightningOverlay');
+      overlay.classList.remove('thunder-flash');
+      void overlay.offsetWidth;
+      overlay.classList.add('thunder-flash');
+    }
+
+    // =========================================================================
+    // 8. TIMER, CUSTOM QUEST EDITOR, MODALS & SNOWFALL
+    // =========================================================================
+    function startPageTimer() {
+      clearInterval(timerInterval);
+      if (!timerEnabled) {
+        document.getElementById('timerText').textContent = 'OFF';
+        document.getElementById('timerProgressBar').style.width = '100%';
+        return;
+      }
+      secondsRemaining = TIME_LIMIT;
+      updateTimerBarUI();
+
+      timerInterval = setInterval(() => {
+        if (isPageSolved) {
+          clearInterval(timerInterval);
+          return;
+        }
+        secondsRemaining--;
+        updateTimerBarUI();
+        if (secondsRemaining <= 0) {
+          clearInterval(timerInterval);
+          playSound('wrong');
+          showFeedback(false, "Time's up! Tap Steal or try again!");
+        }
+      }, 1000);
+    }
+
+    function updateTimerBarUI() {
+      document.getElementById('timerText').textContent = `${Math.max(0, secondsRemaining)}s`;
+      const pct = Math.max(0, (secondsRemaining / TIME_LIMIT) * 100);
+      document.getElementById('timerProgressBar').style.width = `${pct}%`;
+    }
+
+    function toggleTimerEnabled() {
+      timerEnabled = !timerEnabled;
+      playSound('click');
+      const btn = document.getElementById('timerToggleBtn');
+      if (timerEnabled) {
+        btn.textContent = 'TIMER: ON';
+        btn.className = 'px-2 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 hover:bg-emerald-500/40 text-[10px] text-emerald-200';
+        startPageTimer();
+      } else {
+        clearInterval(timerInterval);
+        btn.textContent = 'TIMER: OFF';
+        btn.className = 'px-2 py-0.5 rounded bg-slate-700 border border-slate-500 hover:bg-slate-600 text-[10px] text-slate-200';
+        document.getElementById('timerText').textContent = 'OFF';
+        document.getElementById('timerProgressBar').style.width = '100%';
+      }
+    }
+
+    function openEditorModal() {
+      playSound('click');
+      document.getElementById('customSentenceInput').value = '';
+      const modal = document.getElementById('editorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditorModal() {
+      const modal = document.getElementById('editorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveCustomSentenceQuest() {
+      const raw = document.getElementById('customSentenceInput').value.trim();
+      if (!raw) return;
+      const cleanSentence = capitalizeFirst(raw);
+      const tokens = tokenizeSentenceWithCapitalLead(cleanSentence);
+      if (tokens.length < 2) return;
+
+      const newQuest = {
+        part: 'D',
+        partLabel: 'PART D • CUSTOM QUEST',
+        type: 'UNSCRAMBLE',
+        art: 'clock',
+        subtitle: 'START WITH A CAPITAL LETTER',
+        prompt: 'Build the sentence.',
+        speechText: cleanSentence,
+        targetTokens: tokens
+      };
+
+      ALL_QUESTS.push(newQuest);
+      filteredQuests.push(newQuest);
+      currentIndex = filteredQuests.length - 1;
+      closeEditorModal();
+      document.getElementById('coverView').classList.add('hidden');
+      document.getElementById('victoryView').classList.add('hidden');
+      document.getElementById('spreadView').classList.remove('hidden');
+      playSound('flip');
+      renderCurrentPage();
+    }
+
+    function triggerMysteryBox() {
+      playSound('correct');
+      const gifts = [
+        { title: 'THUNDERBOLT BONUS!', desc: '+100 Bonus Points!', action: () => { scores[activeTeam] += 100; } },
+        { title: 'CHRISTMAS STAR!', desc: '+50 Bonus Points!', action: () => { scores[activeTeam] += 50; } },
+        { title: 'DOUBLE POINTS!', desc: 'Next correct answer gives 2X Points!', action: () => { doubleBuff[activeTeam] = true; } }
+      ];
+      const pick = gifts[Math.floor(Math.random() * gifts.length)];
+      pick.action();
+      updateScoreboardUI();
+
+      document.getElementById('mysteryTitle').textContent = pick.title;
+      document.getElementById('mysteryDesc').textContent = pick.desc;
+      const modal = document.getElementById('mysteryModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMysteryModal() {
+      const modal = document.getElementById('mysteryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openRulesModal() {
+      playSound('click');
+      const modal = document.getElementById('rulesModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRulesModal() {
+      const modal = document.getElementById('rulesModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openResetModal() {
+      playSound('click');
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function restartWholeGame() {
+      closeResetModal();
+      scores = { red: 0, green: 0 };
+      streaks = { red: 0, green: 0 };
+      doubleBuff = { red: false, green: false };
+      activeTeam = 'red';
+      updateScoreboardUI();
+      showCoverPage();
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('soundToggleBtn').textContent = isMuted ? 'Sound: OFF' : 'Sound: ON';
+    }
+
+    function initSnowfall() {
+      const layer = document.getElementById('snowLayer');
+      for (let i = 0; i < 24; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake text-white/60 font-black';
+        flake.textContent = '*';
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.fontSize = `${12 + Math.random() * 14}px`;
+        flake.style.animationDuration = `${6 + Math.random() * 8}s`;
+        flake.style.animationDelay = `${Math.random() * 5}s`;
+        layer.appendChild(flake);
+      }
+    }
+
+    window.onload = function () {
+      initSnowfall();
+      updateScoreboardUI();
+    };
+  </script>
+</body>
+</html>
