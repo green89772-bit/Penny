@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christmas Pikachu Quest Booklet - Grade 2 A1</title>
+  <title>Christmas Pikachu Quest Booklet - IE2 Week 14</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --font-display: 'Fredoka', sans-serif;
-      --font-body: 'Nunito', sans-serif;
+      --font-display: 'Fredoka', 'Noto Sans TC', sans-serif;
+      --font-body: 'Nunito', 'Noto Sans TC', sans-serif;
     }
 
     body {
@@ -26,7 +26,7 @@
       font-family: var(--font-display);
     }
 
-    /* Gold-Foil Embossed Storybook Cover */
+    /* Gold Foil Embossed Cover */
     .book-cover {
       background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 45%, #450a0a 100%);
       box-shadow:
@@ -35,14 +35,14 @@
         inset 0 0 0 10px #7f1d1d,
         inset 0 0 0 12px rgba(250, 204, 21, 0.55);
       transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
     }
 
     .gold-foil-text {
       background: linear-gradient(180deg, #fef08a 0%, #facc15 48%, #ca8a04 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
     }
 
     /* Two-Page Parchment Spread */
@@ -54,10 +54,11 @@
         0 0 0 9px #eab308;
       color: #1e293b;
       position: relative;
+      transition: transform 0.35s ease, opacity 0.35s ease;
     }
 
     .booklet-spine {
-      background: linear-gradient(90deg, rgba(120, 53, 15, 0) 0%, rgba(120, 53, 15, 0.24) 50%, rgba(120, 53, 15, 0) 100%);
+      background: linear-gradient(90deg, rgba(120, 53, 15, 0) 0%, rgba(120, 53, 15, 0.22) 50%, rgba(120, 53, 15, 0) 100%);
     }
 
     .page-flip-anim {
@@ -66,8 +67,8 @@
 
     @keyframes pageFlip {
       0% {
-        opacity: 0.35;
-        transform: perspective(1400px) rotateY(-12deg) scale(0.98);
+        opacity: 0.4;
+        transform: perspective(1400px) rotateY(-10deg) scale(0.98);
       }
       100% {
         opacity: 1;
@@ -90,6 +91,7 @@
     .snowflake {
       position: fixed;
       top: -20px;
+      color: rgba(255, 255, 255, 0.65);
       pointer-events: none;
       z-index: 1;
       animation: fall linear infinite;
@@ -101,38 +103,37 @@
       }
     }
 
-    /* Tactile Tile Button */
+    /* Tile Button Tactile Feel */
     .word-tile {
       box-shadow: 0 4px 0 #b45309;
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
-
     .word-tile:active {
       transform: translateY(3px);
       box-shadow: 0 1px 0 #b45309;
     }
 
     .active-team-ring {
-      box-shadow: 0 0 0 3px #facc15, 0 0 22px rgba(250, 204, 21, 0.7);
+      box-shadow: 0 0 0 3px #facc15, 0 0 20px rgba(250, 204, 21, 0.65);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between relative">
 
-  <!-- Lightning Flash Overlay -->
+  <!-- Lightning Overlay -->
   <div id="lightningOverlay" class="fixed inset-0 pointer-events-none z-50"></div>
 
   <!-- Snowfall Layer -->
   <div id="snowLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
 
-  <!-- TOP SCOREBOARD & SLEIGH TRACK -->
+  <!-- TOP SCOREBOARD & CHRISTMAS TRACK BAR -->
   <header class="w-full max-w-7xl mx-auto px-3 sm:px-6 pt-2.5 pb-1.5 relative z-20">
     <div class="bg-slate-900/90 backdrop-blur-md border-2 border-yellow-500/60 rounded-2xl p-2.5 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
 
       <!-- RED TEAM / 1P SOLO CARD -->
       <div id="redTeamCard" onclick="selectActiveTeam('red')" class="lg:col-span-4 cursor-pointer rounded-xl bg-gradient-to-r from-red-800 to-red-950 border-2 border-red-400/70 px-3 py-2 flex items-center justify-between gap-2 transition active-team-ring">
         <div class="flex items-center gap-2.5 min-w-0">
-          <!-- Santa Cap Pikachu SVG -->
+          <!-- Santa Pikachu SVG -->
           <div class="w-11 h-11 rounded-xl bg-yellow-400/20 border border-yellow-300 flex items-center justify-center shrink-0">
             <svg viewBox="0 0 100 100" class="w-9 h-9">
               <path d="M22 38 L8 10 L35 28 Z" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
@@ -154,7 +155,7 @@
               <span id="redStreakText" class="text-xs font-bold text-amber-200">Streak: 0</span>
               <span id="redDoubleBadge" class="hidden text-[10px] font-black bg-purple-500 text-white px-1.5 py-0.5 rounded">2X</span>
             </div>
-            <input id="redTeamName" type="text" value="Santa Pikachu" onclick="event.stopPropagation()" class="bg-transparent border-b border-dashed border-red-300/60 focus:border-yellow-300 focus:outline-none font-black text-sm text-white w-36 sm:w-44 truncate" />
+            <input id="redTeamName" type="text" value="SANTA PIKACHU" onclick="event.stopPropagation()" class="bg-transparent border-b border-dashed border-red-300/60 focus:border-yellow-300 focus:outline-none font-black text-sm text-white w-36 sm:w-44 truncate" />
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -166,7 +167,7 @@
         </div>
       </div>
 
-      <!-- CENTER SLEIGH TRACK & TIMER / MODE -->
+      <!-- CENTER SLEIGH RACE TRACK & MODE CONTROLS -->
       <div class="lg:col-span-4 flex flex-col gap-1.5 px-1">
         <div class="flex items-center justify-between gap-1 text-xs font-black">
           <div class="flex items-center gap-1.5">
@@ -175,22 +176,22 @@
               TIMER: ON
             </button>
           </div>
-          <span id="stealBanner" class="hidden px-2 py-0.5 rounded-full bg-purple-600 text-white text-[10px] animate-bounce">STEAL!</span>
+          <span id="stealBanner" class="hidden px-2 py-0.5 rounded-full bg-purple-600 text-white text-[10px] animate-bounce">STEAL CHANCE!</span>
           <div class="flex rounded-lg bg-slate-950 p-0.5 border border-yellow-400/50">
             <button id="topBtn2P" onclick="setGameMode('2P')" class="px-2 py-0.5 rounded text-[10px] font-black bg-yellow-400 text-slate-950 transition">2 Teams</button>
             <button id="topBtn1P" onclick="setGameMode('1P')" class="px-2 py-0.5 rounded text-[10px] font-black text-slate-300 hover:text-white transition">1P Solo</button>
           </div>
         </div>
 
-        <!-- Countdown Progress Bar -->
+        <!-- Countdown Bar -->
         <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
           <div id="timerProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-yellow-400 to-red-500 transition-all duration-200" style="width: 100%;"></div>
         </div>
 
-        <!-- Race Track to Christmas Tree -->
+        <!-- Snowy Race Track to Christmas Tree -->
         <div class="relative h-8 rounded-lg bg-slate-950 border border-yellow-500/40 px-2 flex items-center overflow-hidden">
           <div class="w-full h-1 bg-white/15 rounded-full"></div>
-          <!-- Christmas Tree Finish SVG -->
+          <!-- Finish Line Tree SVG -->
           <svg viewBox="0 0 40 40" class="w-6 h-6 absolute right-1.5">
             <polygon points="20,3 6,22 14,22 4,34 36,34 26,22 34,22" fill="#22C55E" />
             <rect x="17" y="34" width="6" height="5" fill="#92400E" />
@@ -210,7 +211,7 @@
       <!-- GREEN TEAM CARD -->
       <div id="greenTeamCard" onclick="selectActiveTeam('green')" class="lg:col-span-4 cursor-pointer rounded-xl bg-gradient-to-r from-emerald-800 to-emerald-950 border-2 border-emerald-400/70 px-3 py-2 flex items-center justify-between gap-2 transition">
         <div class="flex items-center gap-2.5 min-w-0">
-          <!-- Antler Pikachu SVG -->
+          <!-- Reindeer Pikachu SVG -->
           <div class="w-11 h-11 rounded-xl bg-yellow-400/20 border border-yellow-300 flex items-center justify-center shrink-0">
             <svg viewBox="0 0 100 100" class="w-9 h-9">
               <path d="M35 28 L28 8 M28 16 L20 12 M28 20 L36 15" stroke="#B45309" stroke-width="4" stroke-linecap="round" />
@@ -232,7 +233,7 @@
               <span id="greenStreakText" class="text-xs font-bold text-amber-200">Streak: 0</span>
               <span id="greenDoubleBadge" class="hidden text-[10px] font-black bg-purple-500 text-white px-1.5 py-0.5 rounded">2X</span>
             </div>
-            <input id="greenTeamName" type="text" value="Antler Pikachu" onclick="event.stopPropagation()" class="bg-transparent border-b border-dashed border-emerald-300/60 focus:border-yellow-300 focus:outline-none font-black text-sm text-white w-36 sm:w-44 truncate" />
+            <input id="greenTeamName" type="text" value="REINDEER PIKACHU" onclick="event.stopPropagation()" class="bg-transparent border-b border-dashed border-emerald-300/60 focus:border-yellow-300 focus:outline-none font-black text-sm text-white w-36 sm:w-44 truncate" />
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -247,23 +248,25 @@
     </div>
   </header>
 
-  <!-- MAIN BOOKLET STAGE -->
+  <!-- MAIN INTERACTIVE BOOKLET STAGE -->
   <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-center relative z-10">
     <div class="w-full flex flex-col lg:flex-row items-stretch justify-center gap-2">
 
+      <!-- BOOKLET CONTAINER -->
       <div class="flex-1 max-w-5xl mx-auto w-full">
 
-        <!-- VIEW 1: EMBOSSED COVER -->
+        <!-- VIEW 1: GOLD-FOIL STORYBOOK COVER -->
         <section id="coverView" class="book-cover rounded-3xl p-6 sm:p-10 text-center flex flex-col items-center justify-between min-h-[480px]">
           <div class="w-full flex items-center justify-between text-xs font-black tracking-widest text-yellow-300/90 uppercase">
-            <span>GRADE 2 A1 • WEEK 14</span>
+            <span>IE2 WEEK 14 EDITION</span>
             <span id="coverModePill" class="px-3 py-1 rounded-full bg-black/40 border border-yellow-400/50">2 TEAMS BATTLE</span>
           </div>
 
-          <div class="my-3 flex flex-col items-center">
-            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-yellow-300 to-amber-500 p-1.5 shadow-2xl mb-3">
+          <!-- Center Emblem & Title -->
+          <div class="my-4 flex flex-col items-center">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-yellow-300 to-amber-500 p-1.5 shadow-2xl mb-4">
               <div class="w-full h-full rounded-full bg-red-950 flex items-center justify-center">
-                <svg viewBox="0 0 120 120" class="w-20 h-20">
+                <svg viewBox="0 0 120 120" class="w-24 h-24">
                   <path d="M26 46 L10 12 L42 34 Z" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
                   <path d="M94 46 L110 12 L78 34 Z" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
                   <circle cx="60" cy="68" r="38" fill="#FACC15" stroke="#1E293B" stroke-width="4" />
@@ -283,57 +286,59 @@
             <h1 class="text-3xl sm:text-5xl font-black tracking-tight gold-foil-text uppercase leading-tight">
               Christmas Pikachu<br />Quest Booklet
             </h1>
-            <p class="text-amber-200 font-bold text-sm sm:text-base mt-1">
-              clock, class, flower, slide, slow &amp; Week 14 Sentences
+            <p class="text-amber-200 font-bold text-sm sm:text-base mt-1 tracking-wide">
+              Phonics (clock, class, flower, slide, slow) &amp; Week 14 Sentences
             </p>
           </div>
 
-          <!-- Mode Selector & Easy A1 English Rules -->
+          <!-- Mode Selector & Kid-Friendly A1 Rules Card -->
           <div class="w-full max-w-2xl bg-black/45 backdrop-blur-sm border-2 border-yellow-400/50 rounded-2xl p-4 flex flex-col gap-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs sm:text-sm font-black text-yellow-300 uppercase">Choose Mode:</span>
+              <span class="text-xs sm:text-sm font-black text-yellow-300">選擇遊玩模式 GAME MODE:</span>
               <div class="flex rounded-xl bg-slate-900 p-1 border border-yellow-400/50">
                 <button id="coverBtn2P" onclick="setGameMode('2P')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black bg-yellow-400 text-slate-950 transition">
-                  2 Teams Battle
+                  兩隊對抗 (2 Teams)
                 </button>
                 <button id="coverBtn1P" onclick="setGameMode('1P')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black text-slate-300 hover:text-white transition">
-                  1P Solo
+                  1人模式 (1P Solo)
                 </button>
               </div>
             </div>
 
+            <!-- 4 Ultra-Short Rules for Grade 2 (A1) Kids -->
             <div class="bg-amber-50 text-slate-900 rounded-xl p-3 border-2 border-yellow-400 text-left">
-              <div class="text-xs font-black text-red-800 uppercase tracking-wider mb-2">
-                Easy Rules (Grade 2 A1)
+              <div class="text-xs sm:text-sm font-black text-red-800 mb-2">
+                簡單遊戲規則（2年級 A1 專用）：
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-extrabold">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-bold">
                 <div class="bg-white rounded-lg px-3 py-2 border border-amber-300 flex items-center gap-2">
                   <span class="w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center font-black text-xs shrink-0">1</span>
-                  <span>Tap tiles or letters to spell &amp; build sentences.</span>
+                  <span>選模式：<b>1人闖關</b> 或 <b>兩隊PK</b></span>
                 </div>
                 <div class="bg-white rounded-lg px-3 py-2 border border-amber-300 flex items-center gap-2">
                   <span class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center font-black text-xs shrink-0">2</span>
-                  <span>Start every sentence with a BIG capital letter!</span>
+                  <span>聽發音看圖，點字卡拼字或排句子</span>
                 </div>
                 <div class="bg-white rounded-lg px-3 py-2 border border-amber-300 flex items-center gap-2">
                   <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-xs shrink-0">3</span>
-                  <span>Tap Listen to hear English words &amp; sentences.</span>
+                  <span>排好按 <b>CHECK ANSWER</b> 送出</span>
                 </div>
                 <div class="bg-white rounded-lg px-3 py-2 border border-amber-300 flex items-center gap-2">
                   <span class="w-6 h-6 rounded-full bg-purple-600 text-white flex items-center justify-center font-black text-xs shrink-0">4</span>
-                  <span>Win points &amp; race to the Christmas Tree!</span>
+                  <span>答對 <b>+100分</b>，皮卡丘衝向聖誕樹！</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <button onclick="openBookletToCategory('ALL')" class="mt-4 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-400 hover:from-yellow-300 hover:to-yellow-200 text-red-950 font-black text-lg sm:text-xl shadow-xl border-2 border-white transform hover:scale-105 transition">
+          <button onclick="openBookletToCategory('ALL')" class="mt-5 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-400 hover:from-yellow-300 hover:to-yellow-200 text-red-950 font-black text-lg sm:text-xl shadow-xl border-2 border-white transform hover:scale-105 transition">
             OPEN BOOKLET &amp; START
           </button>
         </section>
 
-        <!-- VIEW 2: TWO-PAGE QUEST SPREAD -->
+        <!-- VIEW 2: TWO-PAGE PARCHMENT QUEST SPREAD -->
         <section id="spreadView" class="hidden booklet-spread rounded-3xl p-4 sm:p-7 min-h-[480px] flex flex-col justify-between">
+          <!-- Center Spine Shadow -->
           <div class="hidden lg:block booklet-spine absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 pointer-events-none"></div>
 
           <!-- Top Page Header -->
@@ -352,31 +357,37 @@
                 <span>Listen</span>
               </button>
               <button onclick="triggerMysteryBox()" class="px-3 py-1.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-yellow-300 font-black text-xs sm:text-sm shadow transition">
-                Gift Box
+                Mystery Box
               </button>
             </div>
           </div>
 
-          <!-- Two-Column Book Spread -->
+          <!-- Two-Column Book Spread Content -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 my-4 flex-1 items-center">
 
-            <!-- LEFT PAGE: PICTURE & PROMPT -->
+            <!-- LEFT PAGE: ILLUSTRATION & PROMPT -->
             <div class="flex flex-col items-center justify-center text-center bg-white/75 rounded-2xl p-4 sm:p-5 border-2 border-amber-900/15 shadow-inner h-full">
-              <div id="illustrationBox" class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center mb-3"></div>
+              <div id="illustrationBox" class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center mb-3">
+                <!-- Dynamic SVG Illustration -->
+              </div>
               <div id="promptSubtitle" class="text-xs font-black uppercase tracking-widest text-amber-800 mb-1">
                 SPELL THE WORD
               </div>
               <h2 id="promptMainText" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
-                Tap letters to spell!
+                Listen and build the word!
               </h2>
             </div>
 
-            <!-- RIGHT PAGE: WORKSPACE -->
+            <!-- RIGHT PAGE: INTERACTIVE WORKSPACE -->
             <div class="flex flex-col justify-between bg-white/85 rounded-2xl p-4 sm:p-5 border-2 border-amber-900/15 shadow-inner h-full gap-4">
-              <div id="workspaceArea" class="flex-1 flex flex-col justify-center gap-4"></div>
+              <div id="workspaceArea" class="flex-1 flex flex-col justify-center gap-4">
+                <!-- Dynamic Interactive Controls -->
+              </div>
 
+              <!-- Feedback Banner -->
               <div id="feedbackBanner" class="hidden rounded-xl px-4 py-2.5 text-center font-black text-sm sm:text-base shadow"></div>
 
+              <!-- Action Row -->
               <div class="flex items-center justify-between gap-2 pt-2 border-t border-amber-900/15">
                 <button id="clearBtn" onclick="clearCurrentAttempt()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-xs sm:text-sm transition">
                   Clear
@@ -401,22 +412,22 @@
           </div>
         </section>
 
-        <!-- VIEW 3: VICTORY SPREAD -->
+        <!-- VIEW 3: VICTORY CELEBRATION SPREAD -->
         <section id="victoryView" class="hidden booklet-spread rounded-3xl p-6 sm:p-10 text-center flex flex-col items-center justify-center min-h-[480px] gap-5">
           <div class="px-4 py-1 rounded-full bg-red-800 text-yellow-300 font-black text-xs uppercase tracking-widest">
             QUEST COMPLETE
           </div>
           <h2 id="victoryHeadline" class="text-3xl sm:text-5xl font-black text-red-900">
-            NORTH POLE CHAMPIONS!
+            CHAMPIONS OF THE NORTH POLE!
           </h2>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-xl my-2">
             <div class="rounded-2xl bg-red-800 text-white p-5 border-4 border-yellow-400 shadow-xl">
-              <div id="vicRedName" class="font-black text-sm text-amber-200 uppercase">Santa Pikachu</div>
+              <div id="vicRedName" class="font-black text-sm text-amber-200 uppercase">SANTA PIKACHU</div>
               <div id="vicRedScore" class="text-4xl font-black text-yellow-300 mt-1">0 PTS</div>
             </div>
             <div id="vicGreenCard" class="rounded-2xl bg-emerald-800 text-white p-5 border-4 border-yellow-400 shadow-xl">
-              <div id="vicGreenName" class="font-black text-sm text-emerald-200 uppercase">Antler Pikachu</div>
+              <div id="vicGreenName" class="font-black text-sm text-emerald-200 uppercase">REINDEER PIKACHU</div>
               <div id="vicGreenScore" class="text-4xl font-black text-yellow-300 mt-1">0 PTS</div>
             </div>
           </div>
@@ -462,23 +473,20 @@
   <footer class="w-full max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 pt-1 relative z-20">
     <div class="bg-slate-900/90 backdrop-blur-md border border-yellow-500/40 rounded-2xl px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-black">
       <div class="flex items-center gap-2 text-amber-200">
-        <span>Christmas Pikachu Quest</span>
+        <span>IE2 Week 14 Booklet</span>
         <span class="text-slate-500">|</span>
         <span id="footerModeStatus">Mode: 2 Teams Battle</span>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
         <button id="switchTurnBtn" onclick="toggleActiveTeam()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black transition">
-          Switch Turn
+          Switch Team Turn
         </button>
         <button id="stealBtn" onclick="activateStealMode()" class="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black transition">
           Steal (+150)
         </button>
-        <button onclick="openEditorModal()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black transition">
-          + Add Quest
-        </button>
         <button onclick="openRulesModal()" class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-white text-amber-950 font-black transition">
-          Rules
+          規則說明 Rules
         </button>
         <button id="soundToggleBtn" onclick="toggleMute()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-yellow-300 transition">
           Sound: ON
@@ -490,50 +498,34 @@
     </div>
   </footer>
 
-  <!-- GRADE 2 A1 RULES MODAL -->
+  <!-- KID-FRIENDLY RULES POPUP MODAL -->
   <div id="rulesModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="max-w-md w-full rounded-3xl bg-amber-50 border-4 border-yellow-400 p-6 text-slate-900 shadow-2xl">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-xl font-black text-red-800 uppercase">Easy Rules (Grade 2 A1)</h3>
+        <h3 class="text-xl font-black text-red-800">簡單遊戲規則（2年級 A1）</h3>
         <button onclick="closeRulesModal()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 font-black text-xs">X</button>
       </div>
-      <div class="space-y-2.5 text-sm font-extrabold">
+      <div class="space-y-2.5 text-sm font-bold">
         <div class="p-3 rounded-xl bg-white border border-amber-300 flex items-center gap-3">
           <span class="w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center font-black shrink-0">1</span>
-          <span>Tap tiles or letters to spell &amp; build sentences.</span>
+          <span>選模式：<b>1人模式 (1P Solo)</b> 或 <b>兩隊對抗 (2 Teams)</b>。</span>
         </div>
         <div class="p-3 rounded-xl bg-white border border-amber-300 flex items-center gap-3">
           <span class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center font-black shrink-0">2</span>
-          <span>Start every sentence with a BIG capital letter!</span>
+          <span>按 <b>Listen</b> 聽英文、看圖，點選字母卡或單字卡。</span>
         </div>
         <div class="p-3 rounded-xl bg-white border border-amber-300 flex items-center gap-3">
           <span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black shrink-0">3</span>
-          <span>Tap Listen to hear English words &amp; sentences.</span>
+          <span>排好後按 <b>CHECK ANSWER</b>（選擇題直接點答案）。</span>
         </div>
         <div class="p-3 rounded-xl bg-white border border-amber-300 flex items-center gap-3">
           <span class="w-7 h-7 rounded-full bg-purple-600 text-white flex items-center justify-center font-black shrink-0">4</span>
-          <span>Win points &amp; race to the Christmas Tree! (1P Solo or 2 Teams)</span>
+          <span>答對加 <b>+100分</b>（答錯扣 50 分），幫皮卡丘衝向聖誕樹！</span>
         </div>
       </div>
       <button onclick="closeRulesModal()" class="mt-5 w-full py-3 rounded-xl bg-red-700 hover:bg-red-600 text-yellow-300 font-black text-base shadow">
-        GOT IT! LET'S PLAY
+        OK, LET'S PLAY!
       </button>
-    </div>
-  </div>
-
-  <!-- TEACHER CUSTOM SENTENCE / WORD MODAL -->
-  <div id="editorModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="max-w-md w-full rounded-3xl bg-slate-900 border-2 border-yellow-400 p-6 text-white shadow-2xl">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-lg font-black text-yellow-300 uppercase">Add Sentence Quest</h3>
-        <button onclick="closeEditorModal()" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 font-black text-xs">X</button>
-      </div>
-      <p class="text-xs text-slate-300 mb-3">Type an English sentence (first letter will be capitalized automatically).</p>
-      <input id="customSentenceInput" type="text" placeholder="e.g., Yes, he is." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-yellow-400/50 text-white font-bold text-sm focus:outline-none focus:border-yellow-300 mb-4" />
-      <div class="flex gap-3">
-        <button onclick="closeEditorModal()" class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 font-black text-sm">Cancel</button>
-        <button onclick="saveCustomSentenceQuest()" class="flex-1 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-sm">Add Page</button>
-      </div>
     </div>
   </div>
 
@@ -541,19 +533,19 @@
   <div id="resetModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="max-w-sm w-full rounded-3xl bg-slate-900 border-2 border-yellow-400 p-6 text-center shadow-2xl">
       <h3 class="text-xl font-black text-yellow-300 mb-2">Restart Booklet?</h3>
-      <p class="text-sm text-slate-300 mb-5">All scores and streaks will reset to 0.</p>
+      <p class="text-sm text-slate-300 mb-5">All team scores and streaks will reset to 0.</p>
       <div class="flex gap-3">
         <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-black text-sm">Cancel</button>
-        <button onclick="restartWholeGame()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-sm">Reset</button>
+        <button onclick="restartWholeGame()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-sm">Reset Now</button>
       </div>
     </div>
   </div>
 
-  <!-- GIFT BOX MODAL -->
+  <!-- MYSTERY BOX POPUP MODAL -->
   <div id="mysteryModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="max-w-sm w-full rounded-3xl bg-gradient-to-b from-purple-900 to-slate-950 border-4 border-yellow-400 p-6 text-center shadow-2xl">
-      <div class="text-xs font-black uppercase tracking-widest text-yellow-300 mb-1">CHRISTMAS GIFT BOX</div>
-      <h3 id="mysteryTitle" class="text-2xl font-black text-white mb-2">PIKACHU SURPRISE!</h3>
+      <div class="text-xs font-black uppercase tracking-widest text-yellow-300 mb-1">CHRISTMAS SURPRISE</div>
+      <h3 id="mysteryTitle" class="text-2xl font-black text-white mb-2">PIKACHU GIFT BOX!</h3>
       <p id="mysteryDesc" class="text-sm text-amber-200 font-bold mb-5">+100 Bonus Points!</p>
       <button onclick="closeMysteryModal()" class="w-full py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-base">
         AWESOME!
@@ -563,27 +555,7 @@
 
   <script>
     // =========================================================================
-    // 1. CAPITALIZATION HELPERS (ENSURES EVERY SENTENCE & STARTER TILE CAPS)
-    // =========================================================================
-    function capitalizeFirst(str) {
-      if (!str || typeof str !== 'string') return '';
-      const trimmed = str.trim();
-      return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
-    }
-
-    function tokenizeSentenceWithCapitalLead(sentence) {
-      // Splits words and punctuation while preserving contractions like Where's, He's, It's, How's
-      const rawTokens = sentence.trim().match(/[A-Za-z0-9']+|[^\sA-Za-z0-9']/g) || [];
-      return rawTokens.map((tok, idx) => {
-        if (idx === 0 && /^[A-Za-z]/.test(tok)) {
-          return capitalizeFirst(tok);
-        }
-        return tok;
-      });
-    }
-
-    // =========================================================================
-    // 2. INLINE SVG ILLUSTRATIONS
+    // 1. INLINE SVG ARTWORK GENERATOR (ZERO EXTERNAL IMAGES OR BROKEN EMOJIS)
     // =========================================================================
     const SVG_ART = {
       clock: `
@@ -634,7 +606,7 @@
           <circle cx="70" cy="84" r="22" fill="#F59E0B" stroke="#1E293B" stroke-width="4" />
           <circle cx="70" cy="84" r="10" fill="none" stroke="#1E293B" stroke-width="3" />
           <circle cx="126" cy="92" r="4" fill="#1E293B" />
-          <text x="80" y="34" text-anchor="middle" fill="#B45309" font-family="Fredoka, sans-serif" font-weight="700" font-size="22">SLOW</text>
+          <text x="80" y="34" text-anchor="middle" fill="#B45309" font-family="Fredoka, sans-serif" font-weight="700" font-size="22">Zzz... SLOW</text>
         </svg>`,
       bus: `
         <svg viewBox="0 0 160 160" class="w-full h-full">
@@ -677,17 +649,17 @@
     };
 
     // =========================================================================
-    // 3. COMPLETE WEEK 14 QUIZ & PHONICS QUESTION BANK (PROPER CAPITALIZATION)
+    // 2. COMPLETE IE2 WEEK 14 QUIZ & TARGET PHONICS QUESTION BANK (23 PAGES)
     // =========================================================================
     const ALL_QUESTS = [
-      // --- PART A: PHONICS & SPELLING ---
+      // --- PART A: PHONICS & SPELLING (5 Target Words) ---
       {
         part: 'A',
         partLabel: 'PART A • PHONICS SPELLING',
         type: 'SPELL',
         art: 'clock',
-        subtitle: 'CL- WORD',
-        prompt: 'Spell the word for the picture.',
+        subtitle: 'CL- BLEND WORD',
+        prompt: 'Spell the word for this picture!',
         speechText: 'clock',
         answerWord: 'clock',
         decoys: ['s', 'f', 'w']
@@ -697,8 +669,8 @@
         partLabel: 'PART A • PHONICS SPELLING',
         type: 'SPELL',
         art: 'class',
-        subtitle: 'CL- WORD',
-        prompt: 'Spell the word for the picture.',
+        subtitle: 'CL- BLEND WORD',
+        prompt: 'Spell the word for this picture!',
         speechText: 'class',
         answerWord: 'class',
         decoys: ['o', 'k', 'l']
@@ -708,8 +680,8 @@
         partLabel: 'PART A • PHONICS SPELLING',
         type: 'SPELL',
         art: 'flower',
-        subtitle: 'FL- WORD',
-        prompt: 'Spell the word for the picture.',
+        subtitle: 'FL- BLEND WORD',
+        prompt: 'Spell the word for this picture!',
         speechText: 'flower',
         answerWord: 'flower',
         decoys: ['c', 's', 'a']
@@ -719,8 +691,8 @@
         partLabel: 'PART A • PHONICS SPELLING',
         type: 'SPELL',
         art: 'slide',
-        subtitle: 'SL- WORD',
-        prompt: 'Spell the word for the picture.',
+        subtitle: 'SL- BLEND WORD',
+        prompt: 'Spell the word for this picture!',
         speechText: 'slide',
         answerWord: 'slide',
         decoys: ['c', 'o', 'w']
@@ -730,20 +702,20 @@
         partLabel: 'PART A • PHONICS SPELLING',
         type: 'SPELL',
         art: 'slow',
-        subtitle: 'SL- WORD',
-        prompt: 'Spell the word for the picture.',
+        subtitle: 'SL- BLEND WORD',
+        prompt: 'Spell the word for this picture!',
         speechText: 'slow',
         answerWord: 'slow',
         decoys: ['c', 'k', 'e']
       },
 
-      // --- PART B & C: LOOK & JUDGE ---
+      // --- PART B & C: LOOK, READ & JUDGE (6 Questions) ---
       {
         part: 'BC',
         partLabel: 'PART B/C • LOOK & JUDGE',
         type: 'JUDGE',
         art: 'clock',
-        subtitle: 'YES OR NO?',
+        subtitle: 'TRUE OR FALSE?',
         prompt: 'It is a clock.',
         speechText: 'It is a clock.',
         correctBool: true
@@ -753,7 +725,7 @@
         partLabel: 'PART B/C • LOOK & JUDGE',
         type: 'JUDGE',
         art: 'slide',
-        subtitle: 'YES OR NO?',
+        subtitle: 'TRUE OR FALSE?',
         prompt: 'It is a flower.',
         speechText: 'It is a flower.',
         correctBool: false
@@ -763,7 +735,7 @@
         partLabel: 'PART B/C • LOOK & JUDGE',
         type: 'JUDGE',
         art: 'bus',
-        subtitle: 'YES OR NO?',
+        subtitle: 'TRUE OR FALSE?',
         prompt: "He's going to school by bus.",
         speechText: "He's going to school by bus.",
         correctBool: true
@@ -773,10 +745,10 @@
         partLabel: 'PART B/C • LOOK & JUDGE',
         type: 'JUDGE',
         art: 'slow',
-        subtitle: 'YES OR NO?',
-        prompt: 'The turtle is slow.',
-        speechText: 'The turtle is slow.',
-        correctBool: true
+        subtitle: 'TRUE OR FALSE?',
+        prompt: 'The turtle is very fast.',
+        speechText: 'The turtle is very fast.',
+        correctBool: false
       },
       {
         part: 'BC',
@@ -793,20 +765,20 @@
         partLabel: 'PART B/C • LOOK & JUDGE',
         type: 'JUDGE',
         art: 'gym',
-        subtitle: 'YES OR NO?',
+        subtitle: 'TRUE OR FALSE?',
         prompt: "He's going to the store.",
         speechText: "He's going to the store.",
         correctBool: false
       },
 
-      // --- PART D: UNSCRAMBLE ALL 7 SENTENCES (CAPITALIZED FIRST TILE) ---
+      // --- PART D: UNSCRAMBLE THE SENTENCES (All 7 Exact Week 14 Quiz Sentences - Hard Lowercase Mode) ---
       {
         part: 'D',
         partLabel: 'PART D • SENTENCE BUILDER (1/7)',
         type: 'UNSCRAMBLE',
         art: 'store',
-        subtitle: 'START WITH A CAPITAL LETTER',
-        prompt: 'Build the question.',
+        subtitle: 'UNSCRAMBLE THE QUESTION',
+        prompt: 'Put the words in the right order!',
         speechText: "Where's he going?",
         targetTokens: ["Where's", 'he', 'going', '?']
       },
@@ -815,8 +787,8 @@
         partLabel: 'PART D • SENTENCE BUILDER (2/7)',
         type: 'UNSCRAMBLE',
         art: 'store',
-        subtitle: 'START WITH A CAPITAL LETTER',
-        prompt: 'Build the sentence.',
+        subtitle: 'UNSCRAMBLE THE SENTENCE',
+        prompt: 'Put the words in the right order!',
         speechText: "He's going to the store.",
         targetTokens: ["He's", 'going', 'to', 'the', 'store', '.']
       },
@@ -825,8 +797,8 @@
         partLabel: 'PART D • SENTENCE BUILDER (3/7)',
         type: 'UNSCRAMBLE',
         art: 'gym',
-        subtitle: 'START WITH A CAPITAL LETTER',
-        prompt: 'Build the sentence.',
+        subtitle: 'UNSCRAMBLE THE SENTENCE',
+        prompt: 'Put the words in the right order!',
         speechText: "It's next to the gym.",
         targetTokens: ["It's", 'next', 'to', 'the', 'gym', '.']
       },
@@ -835,28 +807,28 @@
         partLabel: 'PART D • SENTENCE BUILDER (4/7)',
         type: 'UNSCRAMBLE',
         art: 'bus',
-        subtitle: 'START WITH A CAPITAL LETTER',
-        prompt: 'Build the question.',
-        speechText: "How's he going?",
-        targetTokens: ["How's", 'he', 'going', '?']
+        subtitle: 'UNSCRAMBLE THE QUESTION',
+        prompt: 'Put the words in the right order!',
+        speechText: "How's he going to school?",
+        targetTokens: ["How's", 'he', 'going', 'to', 'school', '?']
       },
       {
         part: 'D',
         partLabel: 'PART D • SENTENCE BUILDER (5/7)',
         type: 'UNSCRAMBLE',
         art: 'bus',
-        subtitle: 'START WITH A CAPITAL LETTER',
-        prompt: 'Build the sentence.',
-        speechText: "He's by bus.",
-        targetTokens: ["He's", 'by', 'bus', '.']
+        subtitle: 'UNSCRAMBLE THE SENTENCE',
+        prompt: 'Put the words in the right order!',
+        speechText: "He's going by bus.",
+        targetTokens: ["He's", 'going', 'by', 'bus', '.']
       },
       {
         part: 'D',
         partLabel: 'PART D • SENTENCE BUILDER (6/7)',
         type: 'UNSCRAMBLE',
         art: 'schoolMap',
-        subtitle: 'START WITH A CAPITAL LETTER',
-        prompt: 'Build the question.',
+        subtitle: 'UNSCRAMBLE THE QUESTION',
+        prompt: 'Put the words in the right order!',
         speechText: 'Are they going to the office?',
         targetTokens: ['Are', 'they', 'going', 'to', 'the', 'office', '?']
       },
@@ -865,30 +837,30 @@
         partLabel: 'PART D • SENTENCE BUILDER (7/7)',
         type: 'UNSCRAMBLE',
         art: 'schoolMap',
-        subtitle: 'START WITH A CAPITAL LETTER',
-        prompt: 'Build the sentence.',
+        subtitle: 'UNSCRAMBLE THE SENTENCE',
+        prompt: 'Put the words in the right order!',
         speechText: 'The lunchroom is across from the art room.',
         targetTokens: ['The', 'lunchroom', 'is', 'across', 'from', 'the', 'art', 'room', '.']
       },
 
-      // --- PART E: MULTIPLE CHOICE ---
+      // --- PART E: GRAMMAR & PHONICS MULTIPLE CHOICE (5 Questions) ---
       {
         part: 'E',
-        partLabel: 'PART E • CHOOSE ONE',
+        partLabel: 'PART E • GRAMMAR & PHONICS',
         type: 'CHOICE',
         art: 'bus',
-        subtitle: 'QUESTION WORD',
-        prompt: "A: _____ he going?  B: He's by bus.",
-        speechText: "How's he going? He's by bus.",
+        subtitle: 'CHOOSE THE BEST ANSWER',
+        prompt: "A: _____ he going to school?  B: He's going by bus.",
+        speechText: "How's he going to school? He's going by bus.",
         choices: ["Where's", "How's", "What's"],
         correctChoice: "How's"
       },
       {
         part: 'E',
-        partLabel: 'PART E • CHOOSE ONE',
+        partLabel: 'PART E • GRAMMAR & PHONICS',
         type: 'CHOICE',
         art: 'schoolMap',
-        subtitle: 'PLACE PHRASE',
+        subtitle: 'CHOOSE THE BEST ANSWER',
         prompt: 'The lunchroom is _____ the art room.',
         speechText: 'The lunchroom is across from the art room.',
         choices: ['across from', 'by bus', 'going to'],
@@ -896,44 +868,44 @@
       },
       {
         part: 'E',
-        partLabel: 'PART E • CHOOSE ONE',
+        partLabel: 'PART E • GRAMMAR & PHONICS',
         type: 'CHOICE',
         art: 'schoolMap',
-        subtitle: 'SHORT ANSWER',
-        prompt: 'Are they going to the office?',
-        speechText: 'Yes, they are.',
-        choices: ['Yes, they are.', 'Yes, he is.', 'No, it isn’t.'],
-        correctChoice: 'Yes, they are.'
+        subtitle: 'CHOOSE THE BEST ANSWER',
+        prompt: 'A: Are they going to the office?  B: Yes, _____.',
+        speechText: 'Are they going to the office? Yes, they are.',
+        choices: ['he is', 'they are', "they aren't"],
+        correctChoice: 'they are'
       },
       {
         part: 'E',
-        partLabel: 'PART E • CHOOSE ONE',
+        partLabel: 'PART E • GRAMMAR & PHONICS',
         type: 'CHOICE',
         art: 'flower',
-        subtitle: 'FL- SOUND',
-        prompt: 'Same start sound as "flower":',
-        speechText: 'flower, fly',
+        subtitle: 'PHONICS BEGINNING SOUND',
+        prompt: 'Which word starts with the same sound as "flower"?',
+        speechText: 'flower',
         choices: ['clock', 'fly', 'slide'],
         correctChoice: 'fly'
       },
       {
         part: 'E',
-        partLabel: 'PART E • CHOOSE ONE',
+        partLabel: 'PART E • GRAMMAR & PHONICS',
         type: 'CHOICE',
         art: 'slide',
-        subtitle: 'SL- SOUND',
-        prompt: 'Same start sound as "slide":',
-        speechText: 'slide, slow',
-        choices: ['slow', 'class', 'flower'],
-        correctChoice: 'slow'
+        subtitle: 'PHONICS BEGINNING SOUND',
+        prompt: 'Which two words start with "sl-"?',
+        speechText: 'slide and slow',
+        choices: ['slide / slow', 'clock / class', 'flower / slow'],
+        correctChoice: 'slide / slow'
       }
     ];
 
     // =========================================================================
-    // 4. STATE & AUDIO
+    // 3. GAME STATE & AUDIO ENGINE
     // =========================================================================
-    let gameMode = '2P';
-    let activeTeam = 'red';
+    let gameMode = '2P'; // '2P' or '1P'
+    let activeTeam = 'red'; // 'red' or 'green'
     let scores = { red: 0, green: 0 };
     let streaks = { red: 0, green: 0 };
     let doubleBuff = { red: false, green: false };
@@ -944,14 +916,17 @@
     let isPageSolved = false;
     let isMuted = false;
 
+    // Timer State
     const TIME_LIMIT = 25;
     let timerEnabled = true;
     let secondsRemaining = TIME_LIMIT;
     let timerInterval = null;
 
-    let selectedSlotItems = [];
-    let poolTiles = [];
+    // Current Interactive Attempt State
+    let selectedSlotItems = []; // For SPELL and UNSCRAMBLE
+    let poolTiles = []; // Array of { id, label, used }
 
+    // Web Audio Synthesizer (Zero External Sound Files)
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
@@ -1012,7 +987,9 @@
           osc.start(now);
           osc.stop(now + 0.3);
         }
-      } catch (e) {}
+      } catch (e) {
+        // Ignore audio block if browser hasn't had gesture yet
+      }
     }
 
     function playJingleBells() {
@@ -1045,9 +1022,9 @@
     function speakText(text) {
       if (isMuted || !('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(capitalizeFirst(text));
+      const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'en-US';
-      utter.rate = 0.85;
+      utter.rate = 0.88;
       window.speechSynthesis.speak(utter);
     }
 
@@ -1057,7 +1034,7 @@
     }
 
     // =========================================================================
-    // 5. GAME MODE, SCOREBOARD & NAVIGATION
+    // 4. MODE SWITCHING, SCOREBOARD & BOOKLET NAVIGATION
     // =========================================================================
     function setGameMode(mode) {
       gameMode = mode;
@@ -1078,8 +1055,8 @@
         ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black bg-yellow-400 text-slate-950 transition'
         : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black text-slate-300 hover:text-white transition';
 
-      document.getElementById('coverModePill').textContent = is1P ? '1P SOLO' : '2 TEAMS BATTLE';
-      document.getElementById('footerModeStatus').textContent = is1P ? 'Mode: 1P Solo' : 'Mode: 2 Teams Battle';
+      document.getElementById('coverModePill').textContent = is1P ? '1P SOLO ADVENTURE' : '2 TEAMS BATTLE';
+      document.getElementById('footerModeStatus').textContent = is1P ? 'Mode: 1P Solo Adventure' : 'Mode: 2 Teams Battle';
 
       const greenCard = document.getElementById('greenTeamCard');
       const switchBtn = document.getElementById('switchTurnBtn');
@@ -1093,19 +1070,23 @@
         greenCard.classList.add('hidden');
         switchBtn.classList.add('hidden');
         stealBtn.classList.add('hidden');
-        if (redInput.value === 'Santa Pikachu') redInput.value = 'Pikachu Solo';
+        if (redInput.value === 'SANTA PIKACHU') redInput.value = 'PIKACHU HERO';
       } else {
         greenCard.classList.remove('hidden');
         switchBtn.classList.remove('hidden');
         stealBtn.classList.remove('hidden');
-        if (redInput.value === 'Pikachu Solo') redInput.value = 'Santa Pikachu';
+        if (redInput.value === 'PIKACHU HERO') redInput.value = 'SANTA PIKACHU';
       }
 
       updateScoreboardUI();
     }
 
     function selectActiveTeam(team) {
-      activeTeam = gameMode === '1P' ? 'red' : team;
+      if (gameMode === '1P') {
+        activeTeam = 'red';
+      } else {
+        activeTeam = team;
+      }
       playSound('click');
       updateScoreboardUI();
     }
@@ -1160,6 +1141,7 @@
         redTurn.classList.add('hidden');
       }
 
+      // Update Sleigh Race Markers (Max 1800 pts = Finish Tree)
       const maxPts = 1800;
       const redPct = Math.min(84, Math.max(2, (scores.red / maxPts) * 82 + 2));
       const greenPct = Math.min(84, Math.max(2, (scores.green / maxPts) * 82 + 2));
@@ -1178,7 +1160,11 @@
 
     function openBookletToCategory(cat) {
       playSound('flip');
-      filteredQuests = cat === 'ALL' ? [...ALL_QUESTS] : ALL_QUESTS.filter(q => q.part === cat);
+      if (cat === 'ALL') {
+        filteredQuests = [...ALL_QUESTS];
+      } else {
+        filteredQuests = ALL_QUESTS.filter(q => q.part === cat);
+      }
       currentIndex = 0;
       document.getElementById('coverView').classList.add('hidden');
       document.getElementById('victoryView').classList.add('hidden');
@@ -1216,8 +1202,8 @@
       document.getElementById('spreadView').classList.add('hidden');
       document.getElementById('victoryView').classList.remove('hidden');
 
-      const redName = capitalizeFirst(document.getElementById('redTeamName').value || 'Santa Pikachu');
-      const greenName = capitalizeFirst(document.getElementById('greenTeamName').value || 'Antler Pikachu');
+      const redName = document.getElementById('redTeamName').value || 'SANTA PIKACHU';
+      const greenName = document.getElementById('greenTeamName').value || 'REINDEER PIKACHU';
 
       document.getElementById('vicRedName').textContent = redName;
       document.getElementById('vicRedScore').textContent = `${scores.red} PTS`;
@@ -1233,17 +1219,17 @@
       } else {
         vicGreenCard.classList.remove('hidden');
         if (scores.red > scores.green) {
-          headline.textContent = `${redName} Wins!`;
+          headline.textContent = `${redName} WINS!`;
         } else if (scores.green > scores.red) {
-          headline.textContent = `${greenName} Wins!`;
+          headline.textContent = `${greenName} WINS!`;
         } else {
-          headline.textContent = 'Tie Game! Both Teams Win!';
+          headline.textContent = 'TIE GAME! BOTH TEAMS WIN!';
         }
       }
     }
 
     // =========================================================================
-    // 6. RENDERING PAGES & CAPITALIZED SENTENCE TILES
+    // 5. RENDERING QUESTIONS & INTERACTIVE WORKSPACE
     // =========================================================================
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -1270,8 +1256,9 @@
       document.getElementById('pageNumberText').textContent = `Page ${currentIndex + 1} / ${filteredQuests.length}`;
       document.getElementById('illustrationBox').innerHTML = SVG_ART[q.art] || SVG_ART.clock;
       document.getElementById('promptSubtitle').textContent = q.subtitle;
-      document.getElementById('promptMainText').textContent = capitalizeFirst(q.prompt);
+      document.getElementById('promptMainText').textContent = q.prompt;
 
+      // Page Dots
       const dotsEl = document.getElementById('dotsIndicator');
       dotsEl.innerHTML = filteredQuests.map((_, i) => `
         <button onclick="jumpToPage(${i})" class="w-2.5 h-2.5 rounded-full transition ${i === currentIndex ? 'bg-red-700 scale-125' : 'bg-amber-900/25 hover:bg-amber-900/50'}"></button>
@@ -1292,15 +1279,11 @@
         clearBtn.classList.remove('hidden');
         checkBtn.classList.remove('hidden');
         selectedSlotItems = [];
-        // Ensure the sentence starter word keeps its leading capital letter, while inner words stay lowercase
-        const normalizedTokens = q.targetTokens.map((tok, idx) => {
-          if (idx === 0 && /^[A-Za-z]/.test(tok)) return capitalizeFirst(tok);
-          return /^[A-Za-z']+$/.test(tok) ? tok.toLowerCase() : tok;
-        });
-        q.targetTokens = normalizedTokens;
-        poolTiles = shuffleArray(normalizedTokens).map((tok, idx) => ({
+        // Hard mode: display scrambled tokens in lowercase so capitalization isn't a free giveaway
+        poolTiles = shuffleArray(q.targetTokens).map((tok, idx) => ({
           id: idx,
-          label: tok,
+          label: tok.toLowerCase(),
+          original: tok,
           used: false
         }));
         renderSlotAndPoolWorkspace(false);
@@ -1344,13 +1327,14 @@
 
     function renderSlotAndPoolWorkspace(isLetterSpelling) {
       const workspace = document.getElementById('workspaceArea');
+      const q = filteredQuests[currentIndex];
 
       let slotsHtml = '';
       if (isLetterSpelling) {
         slotsHtml = `
           <div class="flex flex-wrap items-center justify-center gap-2 min-h-[60px] p-3 rounded-2xl bg-amber-100/80 border-2 border-dashed border-amber-600">
             ${selectedSlotItems.map((tileObj, slotIdx) => `
-              <button onclick="removeFromSlot(${slotIdx}, true)" class="w-11 h-12 sm:w-12 sm:h-14 rounded-xl font-black text-2xl lowercase flex items-center justify-center transition ${
+              <button onclick="removeFromSlot(${slotIdx}, true)" class="w-11 h-12 sm:w-12 sm:h-14 rounded-xl font-black text-2xl uppercase flex items-center justify-center transition ${
                 tileObj
                   ? 'bg-red-700 text-yellow-300 shadow-md border-2 border-yellow-400'
                   : 'bg-white text-slate-300 border-2 border-amber-300'
@@ -1365,7 +1349,7 @@
           <div class="flex flex-wrap items-center justify-center gap-2 min-h-[72px] p-3 rounded-2xl bg-amber-100/80 border-2 border-dashed border-amber-600">
             ${
               selectedSlotItems.length === 0
-                ? '<span class="text-sm font-bold text-amber-800/60">Tap word tiles below...</span>'
+                ? '<span class="text-sm font-bold text-amber-800/60">Tap word tiles below to build the sentence...</span>'
                 : selectedSlotItems.map((tileObj, slotIdx) => `
                     <button onclick="removeFromSlot(${slotIdx}, false)" class="px-3.5 py-2 rounded-xl bg-red-700 text-yellow-300 font-black text-base sm:text-lg shadow border-2 border-yellow-400">
                       ${tileObj.label}
@@ -1382,7 +1366,7 @@
             <button
               onclick="selectPoolTile(${tile.id}, ${isLetterSpelling})"
               ${tile.used ? 'disabled' : ''}
-              class="${isLetterSpelling ? 'w-11 h-12 sm:w-12 sm:h-14 text-xl lowercase' : 'px-4 py-2.5 text-base sm:text-lg'} rounded-xl font-black transition ${
+              class="${isLetterSpelling ? 'w-11 h-12 sm:w-12 sm:h-14 text-xl uppercase' : 'px-4 py-2.5 text-base sm:text-lg'} rounded-xl font-black transition ${
                 tile.used
                   ? 'bg-slate-200 text-slate-400 opacity-40 cursor-not-allowed'
                   : 'word-tile bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-amber-600'
@@ -1445,13 +1429,8 @@
     }
 
     // =========================================================================
-    // 7. ANSWER CHECKING & SCORING
+    // 6. ANSWER VERIFICATION & SCORING
     // =========================================================================
-    function formatSentenceFromTokens(tokens) {
-      const joined = tokens.join(' ').replace(/\s+([.?!,])/g, '$1');
-      return capitalizeFirst(joined);
-    }
-
     function verifyCurrentAttempt() {
       if (isPageSolved) return;
       const q = filteredQuests[currentIndex];
@@ -1463,29 +1442,21 @@
         }
         const built = selectedSlotItems.map(t => t.label).join('').toLowerCase();
         if (built === q.answerWord.toLowerCase()) {
-          handleCorrectAnswer(`Great! "${q.answerWord}"`);
+          handleCorrectAnswer(`Awesome! "${q.answerWord}"!`);
         } else {
-          handleWrongAnswer('Try again!');
+          handleWrongAnswer('Not quite! Try again!');
         }
       } else if (q.type === 'UNSCRAMBLE') {
         if (selectedSlotItems.length !== q.targetTokens.length) {
           showFeedback(false, 'Use all word tiles!');
           return;
         }
-        const userTokens = selectedSlotItems.map(t => t.label);
-        const firstTok = userTokens[0] || '';
-        const hasCapitalStart = /^[A-Z]/.test(firstTok);
-        const built = formatSentenceFromTokens(userTokens);
-        const target = formatSentenceFromTokens(q.targetTokens);
-
-        if (!hasCapitalStart) {
-          handleWrongAnswer('Remember to start with a CAPITAL letter!');
-          return;
-        }
+        const built = selectedSlotItems.map(t => t.label.toLowerCase()).join(' ');
+        const target = q.targetTokens.map(t => t.toLowerCase()).join(' ');
         if (built === target) {
-          handleCorrectAnswer(`Great! "${target}"`);
+          handleCorrectAnswer(`Great job! "${q.speechText}"`);
         } else {
-          handleWrongAnswer('Check the word order!');
+          handleWrongAnswer('Check the word order and try again!');
         }
       }
     }
@@ -1494,9 +1465,9 @@
       if (isPageSolved) return;
       const q = filteredQuests[currentIndex];
       if (userBool === q.correctBool) {
-        handleCorrectAnswer(`Yes! "${capitalizeFirst(q.prompt)}"`);
+        handleCorrectAnswer(`Correct! ${q.prompt}`);
       } else {
-        handleWrongAnswer('Try again!');
+        handleWrongAnswer('Oops! Look closely and try again!');
       }
     }
 
@@ -1505,9 +1476,9 @@
       const q = filteredQuests[currentIndex];
       const chosen = q.choices[choiceIdx];
       if (chosen === q.correctChoice) {
-        handleCorrectAnswer(`Great! "${chosen}"`);
+        handleCorrectAnswer(`Correct! "${q.correctChoice}"`);
       } else {
-        handleWrongAnswer('Try again!');
+        handleWrongAnswer('Try another choice!');
       }
     }
 
@@ -1520,7 +1491,7 @@
 
       let pts = isStealChance ? 150 : 100;
       if (timerEnabled && secondsRemaining >= 15) {
-        pts += 50;
+        pts += 50; // Speed bonus
       }
       if (doubleBuff[activeTeam]) {
         pts *= 2;
@@ -1533,7 +1504,7 @@
       document.getElementById('stealBanner').classList.add('hidden');
       document.getElementById('checkAnswerBtn').classList.add('hidden');
 
-      const teamLabel = capitalizeFirst(document.getElementById(activeTeam === 'red' ? 'redTeamName' : 'greenTeamName').value);
+      const teamLabel = document.getElementById(activeTeam === 'red' ? 'redTeamName' : 'greenTeamName').value;
       showFeedback(true, `${teamLabel} +${pts} PTS! ${msg}`);
       updateScoreboardUI();
     }
@@ -1563,7 +1534,7 @@
     }
 
     // =========================================================================
-    // 8. TIMER, CUSTOM QUEST EDITOR, MODALS & SNOWFALL
+    // 7. TIMER, MYSTERY BOX & MODALS
     // =========================================================================
     function startPageTimer() {
       clearInterval(timerInterval);
@@ -1585,7 +1556,7 @@
         if (secondsRemaining <= 0) {
           clearInterval(timerInterval);
           playSound('wrong');
-          showFeedback(false, "Time's up! Tap Steal or try again!");
+          showFeedback(false, "Time's up! You can still finish or click Steal!");
         }
       }, 1000);
     }
@@ -1613,55 +1584,12 @@
       }
     }
 
-    function openEditorModal() {
-      playSound('click');
-      document.getElementById('customSentenceInput').value = '';
-      const modal = document.getElementById('editorModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeEditorModal() {
-      const modal = document.getElementById('editorModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveCustomSentenceQuest() {
-      const raw = document.getElementById('customSentenceInput').value.trim();
-      if (!raw) return;
-      const cleanSentence = capitalizeFirst(raw);
-      const tokens = tokenizeSentenceWithCapitalLead(cleanSentence);
-      if (tokens.length < 2) return;
-
-      const newQuest = {
-        part: 'D',
-        partLabel: 'PART D • CUSTOM QUEST',
-        type: 'UNSCRAMBLE',
-        art: 'clock',
-        subtitle: 'START WITH A CAPITAL LETTER',
-        prompt: 'Build the sentence.',
-        speechText: cleanSentence,
-        targetTokens: tokens
-      };
-
-      ALL_QUESTS.push(newQuest);
-      filteredQuests.push(newQuest);
-      currentIndex = filteredQuests.length - 1;
-      closeEditorModal();
-      document.getElementById('coverView').classList.add('hidden');
-      document.getElementById('victoryView').classList.add('hidden');
-      document.getElementById('spreadView').classList.remove('hidden');
-      playSound('flip');
-      renderCurrentPage();
-    }
-
     function triggerMysteryBox() {
       playSound('correct');
       const gifts = [
         { title: 'THUNDERBOLT BONUS!', desc: '+100 Bonus Points!', action: () => { scores[activeTeam] += 100; } },
         { title: 'CHRISTMAS STAR!', desc: '+50 Bonus Points!', action: () => { scores[activeTeam] += 50; } },
-        { title: 'DOUBLE POINTS!', desc: 'Next correct answer gives 2X Points!', action: () => { doubleBuff[activeTeam] = true; } }
+        { title: 'DOUBLE POINTS BUFF!', desc: 'Next correct answer gets 2X Points!', action: () => { doubleBuff[activeTeam] = true; } }
       ];
       const pick = gifts[Math.floor(Math.random() * gifts.length)];
       pick.action();
@@ -1721,11 +1649,12 @@
       document.getElementById('soundToggleBtn').textContent = isMuted ? 'Sound: OFF' : 'Sound: ON';
     }
 
+    // Create Snowflakes Safely Using ASCII Asterisk/Dot
     function initSnowfall() {
       const layer = document.getElementById('snowLayer');
       for (let i = 0; i < 24; i++) {
         const flake = document.createElement('div');
-        flake.className = 'snowflake text-white/60 font-black';
+        flake.className = 'snowflake';
         flake.textContent = '*';
         flake.style.left = `${Math.random() * 100}vw`;
         flake.style.fontSize = `${12 + Math.random() * 14}px`;
