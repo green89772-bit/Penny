@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cambridge Flyers Unit 3: Cynthia's Exam Quest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 50%, #fffbeb 100%);
+      min-height: 100vh;
+    }
+    .font-display {
+      font-family: 'Fredoka', 'Inter', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-shake {
+      animation: shake 0.36s ease-in-out;
+    }
+    .tile-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .tile-btn:active {
+      transform: scale(0.96);
+    }
+    /* Custom scrollbar for cheat sheet modal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full shadow-lg font-semibold text-sm text-white transition-all duration-300"></div>
+
+  <!-- Top Navigation & Dashboard -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-indigo-100 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand / Home Button -->
+        <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-teal-500 flex items-center justify-center text-white text-xl shadow-md group-hover:scale-105 transition-transform">
+            🧭
+          </div>
+          <div>
+            <h1 class="font-display font-bold text-base sm:text-lg text-indigo-950 leading-tight">
+              Cynthia's Exam Quest
+            </h1>
+            <p class="text-xs text-slate-500 font-medium">Cambridge Flyers (A2) • Unit 3</p>
+          </div>
+        </button>
+
+        <!-- Stats & Controls -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <!-- Stars -->
+          <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full text-amber-700 font-bold text-sm" title="獲得星星">
+            <span>⭐</span>
+            <span id="stat-stars">0</span>
+          </div>
+          <!-- Streak -->
+          <div class="flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-full text-rose-600 font-bold text-sm" title="連續答對">
+            <span>🔥</span>
+            <span id="stat-streak">0</span>
+          </div>
+          <!-- Mistake Bank Button -->
+          <button onclick="startMode('mistakes')" id="btn-mistakes-top" class="flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-full text-indigo-700 font-bold text-sm transition-colors">
+            <span>🎯</span>
+            <span class="hidden sm:inline">錯題特訓</span>
+            <span id="stat-mistakes" class="bg-indigo-600 text-white text-xs px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+          </button>
+          <!-- Cheat Sheet Button -->
+          <button onclick="openCheatSheet()" class="flex items-center gap-1.5 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-3 py-1.5 rounded-full text-teal-700 font-bold text-sm transition-colors" title="考前重點小抄">
+            <span>📖</span>
+            <span class="hidden sm:inline">重點小抄</span>
+          </button>
+          <!-- Sound Toggle -->
+          <button onclick="toggleSound()" id="btn-sound" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors" title="音效開關">
+            🔊
+          </button>
+        </div>
+      </div>
+
+      <!-- Mastery Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">單元精熟度</span>
+        <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+          <div id="mastery-bar" class="h-full bg-gradient-to-r from-teal-400 via-indigo-500 to-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <span id="mastery-text" class="text-xs font-bold text-indigo-700 whitespace-nowrap">0% (0/42)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app" class="max-w-4xl mx-auto px-4 py-6 pb-16">
+    <!-- Dynamic views injected here -->
+  </main>
+
+  <!-- Cheat Sheet Modal -->
+  <div id="cheat-sheet-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden animate-pop border border-indigo-100">
+      <div class="px-6 py-4 bg-gradient-to-r from-indigo-600 to-teal-600 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📖</span>
+          <div>
+            <h2 class="font-display font-bold text-lg">Unit 3 考前重點小抄 (Cheat Sheet)</h2>
+            <p class="text-xs text-indigo-100">點擊喇叭可聽英文發音，考前快速掃描！</p>
+          </div>
+        </div>
+        <button onclick="closeCheatSheet()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white font-bold transition-colors">
+          ✕
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto custom-scroll space-y-6">
+        <!-- Section 1: 10 Spelling Words -->
+        <div>
+          <h3 class="font-bold text-indigo-900 text-base mb-3 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs">1</span>
+            必考 10 大拼寫單字
+          </h3>
+          <div id="cheat-words-grid" class="grid grid-cols-2 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Section 2: Confusing Pairs -->
+        <div>
+          <h3 class="font-bold text-amber-900 text-base mb-3 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs">2</span>
+            易混淆字大比拚 (陷阱必看！)
+          </h3>
+          <div class="space-y-2.5 text-sm">
+            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+              <div class="font-bold text-amber-900">centre (中心) vs. century (世紀 / 一百年)</div>
+              <p class="text-slate-600 mt-0.5">in the <strong>centre</strong> of the city（在市中心）；a <strong>century</strong> = 100 years。</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+              <div class="font-bold text-amber-900">study (直接接受詞) vs. learn about (需加 about)</div>
+              <p class="text-slate-600 mt-0.5">could <strong>study</strong> wild animals（後面沒有 about，直接選 study！）。</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+              <div class="font-bold text-amber-900">let (讓，過去式同形) vs. let's (= let us 我們……吧)</div>
+              <p class="text-slate-600 mt-0.5">Later, the park <strong>let</strong> families buy tickets.（過去式動作，不可選 let's）。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Key Phrases & Grammar -->
+        <div>
+          <h3 class="font-bold text-teal-900 text-base mb-3 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center text-xs">3</span>
+            黃金片語與句型公式
+          </h3>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li class="p-3 rounded-xl bg-teal-50/70 border border-teal-200/70">
+              <strong class="text-teal-800">as well as</strong>（以及、還有）：前後詞性要一致！<br/>
+              <span class="text-slate-500">例：lions and giraffes <strong>as well as</strong> penguins.</span>
+            </li>
+            <li class="p-3 rounded-xl bg-teal-50/70 border border-teal-200/70">
+              <strong class="text-teal-800">at the moment</strong>（目前、此刻） / <strong class="text-teal-800">時間 + ago</strong>（……以前）<br/>
+              <span class="text-slate-500">例：100 years <strong>ago</strong> / <strong>At the moment</strong>, thousands of visitors go there.</span>
+            </li>
+            <li class="p-3 rounded-xl bg-teal-50/70 border border-teal-200/70">
+              <strong class="text-teal-800">one of the + 最高級 + 複數名詞</strong>（最……的之一）<br/>
+              <span class="text-slate-500">例：London Zoo is <strong>one of the oldest zoos</strong> in the world.</span>
+            </li>
+            <li class="p-3 rounded-xl bg-teal-50/70 border border-teal-200/70">
+              <strong class="text-teal-800">decided to + 原形動詞</strong>（決定要做……）<br/>
+              <span class="text-slate-500">例：My family <strong>decided to stay</strong> in a big hotel.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button onclick="closeCheatSheet()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition-colors">
+          我記住了！開始闖關
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. QUESTION BANK (All 42 Unit 3 Key Items)
+    // =========================================================================
+    const DATA = {
+      spelling: [
+        { id: 'sp_1', type: 'spelling', word: 'bridge', accept: ['bridge'], zh: '橋', hint: 'b_____', emoji: '🌉' },
+        { id: 'sp_2', type: 'spelling', word: 'airport', accept: ['airport'], zh: '機場', hint: 'a______', emoji: '✈️' },
+        { id: 'sp_3', type: 'spelling', word: 'autumn', accept: ['autumn'], zh: '秋天', hint: 'a_____', emoji: '🍂' },
+        { id: 'sp_4', type: 'spelling', word: 'backpack', accept: ['backpack'], zh: '背包', hint: 'b_______', emoji: '🎒' },
+        { id: 'sp_5', type: 'spelling', word: 'storm', accept: ['storm'], zh: '暴風雨', hint: 's____', emoji: '⛈️' },
+        { id: 'sp_6', type: 'spelling', word: 'tent', accept: ['tent'], zh: '帳篷', hint: 't___', emoji: '⛺' },
+        { id: 'sp_7', type: 'spelling', word: 'decide', accept: ['decide'], zh: '決定', hint: 'd_____', emoji: '🤔' },
+        { id: 'sp_8', type: 'spelling', word: 'extinct', accept: ['extinct'], zh: '滅絕的', hint: 'e______', emoji: '🦕' },
+        { id: 'sp_9', type: 'spelling', word: 'unusual', accept: ['unusual'], zh: '不尋常的', hint: 'u______', emoji: '✨' },
+        { id: 'sp_10', type: 'spelling', word: 'centre', accept: ['centre', 'center'], zh: '中心 (英/美式拼法皆可)', hint: 'c_____', emoji: '🎯' }
+      ],
+      definitions: [
+        { id: 'def_1', type: 'definition', answer: 'a bridge', def: 'People build this over a river so they can travel across it.', zh: '人們建在河上以便通行的橋。' },
+        { id: 'def_2', type: 'definition', answer: 'a sledge', def: "When there's snow on the ground, children sit on this and go down hills for fun.", zh: '下雪時孩子們坐著從山坡滑下來的雪橇。' },
+        { id: 'def_3', type: 'definition', answer: 'a stadium', def: 'People go to this place to watch football and other popular sports.', zh: '人們去看足球與熱門運動比賽的體育場。' },
+        { id: 'def_4', type: 'definition', answer: 'a race', def: 'The fastest person wins in this sports competition.', zh: '最快的人獲勝的競速比賽。' },
+        { id: 'def_5', type: 'definition', answer: 'a taxi', def: 'You give money to the driver of this car to take you where you want to go.', zh: '付錢給司機載你去目的地的計程車。' },
+        { id: 'def_6', type: 'definition', answer: 'rockets', def: 'These machines can travel into space!', zh: '可以飛向太空的火箭。' },
+        { id: 'def_7', type: 'definition', answer: 'a century', def: 'This is another word for a hundred years.', zh: '代表一百年的「世紀」。' },
+        { id: 'def_8', type: 'definition', answer: 'tyres', def: 'You can find four of these on a car on the outside of the wheel.', zh: '裝在汽車車輪外側的四個輪胎。' },
+        { id: 'def_9', type: 'definition', answer: 'an ambulance', def: 'This takes very ill people to the hospital very fast.', zh: '快速載送重病患者去醫院的救護車。' },
+        { id: 'def_10', type: 'definition', answer: 'winter', def: "At this time of year, it's usually cold and, in some countries, it snows.", zh: '一年中通常很冷、有些國家會下雪的冬天。' },
+        { id: 'def_11', type: 'definition', answer: 'months', def: 'There are twelve of these in every year.', zh: '一年之中有十二個的「月份」。' }
+      ],
+      cloze: [
+        { id: 'clz_1', type: 'cloze', tag: 'City Wildlife Park', prompt: 'It was built 100 years ___ so people could study wild animals.', options: ['after', 'before', 'ago'], answer: 'ago', explain: '時間段 + ago 表示「……以前」（100 years ago = 100 年前）。' },
+        { id: 'clz_2', type: 'cloze', tag: 'City Wildlife Park', prompt: 'It was built so people could ___ wild animals from different countries.', options: ['study', 'learn', 'explain'], answer: 'study', explain: '後面直接接受詞 wild animals、沒有 about，故選 study（研究／觀察）。' },
+        { id: 'clz_3', type: 'cloze', tag: 'City Wildlife Park', prompt: 'Later, the park ___ families buy tickets to come in.', options: ["let's", 'let', 'lie'], answer: 'let', explain: "let 的過去式與原形同形；let's 是 let us 的縮寫，不可當過去式動詞。" },
+        { id: 'clz_4', type: 'cloze', tag: 'City Wildlife Park', prompt: 'The park is in the ___ of the city, next to a big river.', options: ['centre', 'century', 'corner'], answer: 'centre', explain: '區分易混淆字：centre 是「中心」，century 是「世紀（一百年）」。' },
+        { id: 'clz_5', type: 'cloze', tag: 'City Wildlife Park', prompt: 'It has many old wooden houses, which ___ have animals living in them today.', options: ['yet', 'so', 'still'], answer: 'still', explain: 'still 表示「仍然」，指那些老房子至今仍然住著動物。' },
+        { id: 'clz_6', type: 'cloze', tag: 'City Wildlife Park', prompt: 'There is a penguin pool and a butterfly garden, as well ___ a huge dinosaur museum.', options: ['as', 'also', 'over'], answer: 'as', explain: '固定片語 as well as 表示「以及、還有」。' },
+        { id: 'clz_7', type: 'cloze', tag: 'City Wildlife Park', prompt: 'The park even has ___ few rare animals.', options: ['a', 'an', 'the'], answer: 'a', explain: 'a few 修飾可數名詞複數（rare animals），表示「一些」。' },
+        { id: 'clz_8', type: 'cloze', tag: 'City Wildlife Park', prompt: 'The park has a few rare animals that look very ___.', options: ['untidy', 'extinct', 'unusual'], answer: 'unusual', explain: 'unusual 表示「不尋常的、稀奇的」；extinct 是已滅絕的，不可能活在公園裡。' },
+        { id: 'clz_9', type: 'cloze', tag: 'City Wildlife Park', prompt: 'Today, City Wildlife Park is famous ___ around the world.', options: ['nowhere', 'everywhere', 'anywhere'], answer: 'everywhere', explain: 'everywhere around the world 表示「世界各地」。' },
+        { id: 'clz_10', type: 'cloze', tag: 'City Wildlife Park', prompt: 'At the ___, thousands of visitors go there every week.', options: ['time', 'end', 'moment'], answer: 'moment', explain: '固定片語 at the moment 表示「目前、此刻」。' },
+        { id: 'clz_11', type: 'cloze', tag: "Michael's Camping Trip", prompt: 'They packed all their clothes and food in a large ___ and sailed to an island.', options: ['backpack', 'hotel', 'storm', 'torch'], answer: 'backpack', explain: '把衣物和食物裝進一個大「背包 (backpack)」。' },
+        { id: 'clz_12', type: 'cloze', tag: "Michael's Camping Trip", prompt: 'When they arrived, they ___ on the beach near the sea.', options: ['camped', 'decided', 'worried', 'adventure'], answer: 'camped', explain: '故事為過去式，此處需要動詞過去式 camped「露營」。' },
+        { id: 'clz_13', type: 'cloze', tag: "Michael's Camping Trip", prompt: 'One afternoon, the sky started to get very ___ and black clouds moved in.', options: ['dark', 'hotel', 'torch', 'worried'], answer: 'dark', explain: '天空開始變得很「暗 (dark)」，烏雲也快速逼近。' },
+        { id: 'clz_14', type: 'cloze', tag: "Michael's Camping Trip", prompt: 'They ran as fast as they could, but a terrible ___ began with heavy rain.', options: ['storm', 'tent', 'backpack', 'adventure'], answer: 'storm', explain: '伴隨大雨的可怕「暴風雨 (storm)」。' },
+        { id: 'clz_15', type: 'cloze', tag: "Michael's Camping Trip", prompt: "Suddenly, they saw the warm lights of a big ___ ahead. He couldn't wait to sleep in a soft bed.", options: ['hotel', 'tent', 'torch', 'storm'], answer: 'hotel', explain: '有溫暖燈光和柔軟大床的地方是「飯店 (hotel)」。' },
+        { id: 'clz_16', type: 'cloze', tag: "Michael's Camping Trip", prompt: "What is the best name for Michael's camping story?", options: ['A sailing adventure', 'From tent to hotel', 'Swimming in the rain'], answer: 'From tent to hotel', explain: '故事從海邊搭帳篷露營開始，因暴風雨轉折到最後住進飯店，故選 From tent to hotel。' }
+      ],
+      sentences: [
+        { id: 'snt_1', type: 'sentence', chunks: ['London Zoo', 'is', 'one of', 'the', 'oldest', 'zoos', 'in the world.'], zh: '倫敦動物園是世界上最古老的動物園之一。', grammar: '考點：one of the + 最高級 + 複數名詞' },
+        { id: 'snt_2', type: 'sentence', chunks: ['In the zoo,', 'visitors', 'can see', 'lions', 'as well as', 'penguins.'], zh: '在動物園裡，遊客可以看到獅子以及企鵝。', grammar: '考點：as well as 連接對等名詞' },
+        { id: 'snt_3', type: 'sentence', chunks: ['Last weekend,', 'my family', 'decided to', 'stay', 'in a big hotel.'], zh: '上週末，我的家人決定住在一間大飯店裡。', grammar: '考點：decided to + 原形動詞' },
+        { id: 'snt_4', type: 'sentence', chunks: ['They', 'packed', 'all their clothes', 'in a large', 'backpack.'], zh: '他們把所有的衣服裝進一個大背包裡。', grammar: '考點：Unit 3 故事核心句型' },
+        { id: 'snt_5', type: 'sentence', chunks: ['We', 'decided to', 'camp', 'on the beach', 'near the sea.'], zh: '我們決定在靠海的沙灘上露營。', grammar: '考點：decided to + 原形動詞 camp' }
+      ]
+    };
+
+    const ALL_QUESTIONS = [
+      ...DATA.spelling,
+      ...DATA.definitions,
+      ...DATA.cloze,
+      ...DATA.sentences
+    ];
+    const QUESTION_MAP = Object.fromEntries(ALL_QUESTIONS.map(q => [q.id, q]));
+
+    // =========================================================================
+    // 2. PERSISTENT STATE (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'cynthia_flyers_u3_quest_v1';
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            stars: parsed.stars || 0,
+            streak: parsed.streak || 0,
+            masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+            mistakeIds: Array.isArray(parsed.mistakeIds) ? parsed.mistakeIds : [],
+            soundEnabled: parsed.soundEnabled !== undefined ? parsed.soundEnabled : true
+          };
+        }
+      } catch (e) {}
+      return { stars: 0, streak: 0, masteredIds: [], mistakeIds: [], soundEnabled: true };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateDashboard();
+    }
+
+    // =========================================================================
+    // 3. AUDIO (Web Audio API Chimes + Web Speech API Pronunciation)
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playChime(kind) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (kind === 'correct') {
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.12, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.26);
+          });
+        } else if (kind === 'wrong') {
+          [310, 260].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.12);
+            gain.gain.setValueAtTime(0.12, now + i * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.12);
+            osc.stop(now + i * 0.12 + 0.24);
+          });
+        } else if (kind === 'complete') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.1);
+            gain.gain.setValueAtTime(0.14, now + i * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.1);
+            osc.stop(now + i * 0.1 + 0.36);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('此瀏覽器不支援語音發音', 'bg-slate-600');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-GB';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      showToast(state.soundEnabled ? '音效已開啟 🔊' : '音效已靜音 🔇', 'bg-slate-700');
+    }
+
+    // =========================================================================
+    // 4. UTILITIES
+    // =========================================================================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, bgClass = 'bg-indigo-600') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full shadow-lg font-semibold text-sm text-white transition-all duration-300 ${bgClass}`;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function updateDashboard() {
+      document.getElementById('stat-stars').textContent = state.stars;
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-mistakes').textContent = state.mistakeIds.length;
+      document.getElementById('btn-sound').textContent = state.soundEnabled ? '🔊' : '🔇';
+
+      const total = ALL_QUESTIONS.length;
+      const mastered = state.masteredIds.length;
+      const pct = Math.round((mastered / total) * 100);
+      document.getElementById('mastery-bar').style.width = `${pct}%`;
+      document.getElementById('mastery-text').textContent = `${pct}% (${mastered}/${total})`;
+    }
+
+    // =========================================================================
+    // 5. SESSION ENGINE
+    // =========================================================================
+    let session = {
+      mode: 'home',
+      title: '',
+      questions: [],
+      index: 0,
+      correctCount: 0,
+      earnedStars: 0,
+      sessionMistakes: [],
+      answered: false,
+      hintRevealed: 1,
+      sentenceBank: [],
+      sentenceAnswer: []
+    };
+
+    function goHome() {
+      session.mode = 'home';
+      renderHome();
+    }
+
+    function startMode(mode) {
+      let pool = [];
+      let title = '';
+
+      if (mode === 'spelling') {
+        pool = shuffle(DATA.spelling);
+        title = 'Part 1: 單字拼寫特訓';
+      } else if (mode === 'definition') {
+        pool = shuffle(DATA.definitions).slice(0, 6);
+        title = 'Part 2: 單字定義配對';
+      } else if (mode === 'definition_all') {
+        pool = shuffle(DATA.definitions);
+        title = 'Part 2: 單字定義配對 (全 11 題)';
+      } else if (mode === 'cloze') {
+        pool = shuffle(DATA.cloze);
+        title = 'Part 3 & 4: 閱讀與文法克漏字';
+      } else if (mode === 'sentence') {
+        pool = shuffle(DATA.sentences);
+        title = 'Part 5: 句型重組挑戰';
+      } else if (mode === 'mixed') {
+        pool = shuffle([
+          ...shuffle(DATA.spelling).slice(0, 3),
+          ...shuffle(DATA.definitions).slice(0, 3),
+          ...shuffle(DATA.cloze).slice(0, 4),
+          ...shuffle(DATA.sentences).slice(0, 2)
+        ]);
+        title = '⚡ 隨機總複習 (Mixed Sprint)';
+      } else if (mode === 'mistakes') {
+        if (state.mistakeIds.length === 0) {
+          showToast('太棒了！目前沒有錯題需要特訓 🎉', 'bg-teal-600');
+          return;
+        }
+        pool = shuffle(state.mistakeIds.map(id => QUESTION_MAP[id]).filter(Boolean));
+        title = '🎯 錯題特訓 (Mistake Bank)';
+      }
+
+      session = {
+        mode,
+        title,
+        questions: pool,
+        index: 0,
+        correctCount: 0,
+        earnedStars: 0,
+        sessionMistakes: [],
+        answered: false,
+        hintRevealed: 1,
+        sentenceBank: [],
+        sentenceAnswer: []
+      };
+
+      prepareCurrentQuestion();
+      renderQuestion();
+    }
+
+    function prepareCurrentQuestion() {
+      const q = session.questions[session.index];
+      session.answered = false;
+      session.hintRevealed = 1;
+      if (q && q.type === 'sentence') {
+        session.sentenceBank = shuffle(q.chunks.map((text, idx) => ({ text, id: idx })));
+        session.sentenceAnswer = [];
+      }
+      if (q && q.type === 'definition') {
+        // Generate 4 shuffled choices (1 correct + 3 distractors)
+        const others = shuffle(DATA.definitions.filter(d => d.id !== q.id)).slice(0, 3).map(d => d.answer);
+        q._choices = shuffle([q.answer, ...others]);
+      }
+      if (q && q.type === 'cloze') {
+        q._choices = shuffle(q.options);
+      }
+    }
+
+    function recordResult(q, isCorrect) {
+      session.answered = true;
+      if (isCorrect) {
+        session.correctCount++;
+        session.earnedStars += 10;
+        state.stars += 10;
+        state.streak += 1;
+        if (!state.masteredIds.includes(q.id)) {
+          state.masteredIds.push(q.id);
+        }
+        // Remove from mistake bank if present
+        const mIdx = state.mistakeIds.indexOf(q.id);
+        if (mIdx !== -1) {
+          state.mistakeIds.splice(mIdx, 1);
+          if (session.mode === 'mistakes') {
+            showToast('太強了！已從錯題本移除 🎉', 'bg-teal-600');
+          }
+        }
+        playChime('correct');
+      } else {
+        state.streak = 0;
+        session.sessionMistakes.push(q);
+        if (!state.mistakeIds.includes(q.id)) {
+          state.mistakeIds.push(q.id);
+        }
+        playChime('wrong');
+      }
+      saveState();
+    }
+
+    function nextQuestion() {
+      if (session.index + 1 < session.questions.length) {
+        session.index++;
+        prepareCurrentQuestion();
+        renderQuestion();
+      } else {
+        playChime('complete');
+        renderSummary();
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERERS
+    // =========================================================================
+    function renderHome() {
+      const app = document.getElementById('app');
+      const mistakeCount = state.mistakeIds.length;
+
+      app.innerHTML = `
+        <div class="animate-pop space-y-6">
+          <!-- Welcome Hero -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-teal-500 p-6 sm:p-8 text-white shadow-lg">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold tracking-wide mb-2">
+                  🏆 FLYERS A2 EXAM PREP
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold">
+                  Hi Cynthia! 準備好挑戰 Unit 3 了嗎？
+                </h2>
+                <p class="text-indigo-100 text-sm sm:text-base mt-1.5">
+                  每次點進關卡都會隨機洗牌，錯題會自動收進特訓本，重複練到 100% 精熟！
+                </p>
+              </div>
+              <button onclick="startMode('mixed')" class="shrink-0 px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-display font-bold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                <span>⚡</span>
+                <span>隨機總複習 (12題)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mistake Bank Banner (if any) -->
+          ${mistakeCount > 0 ? `
+            <div class="rounded-2xl bg-rose-50 border-2 border-rose-200 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">🎯</div>
+                <div>
+                  <h3 class="font-bold text-rose-900">錯題特訓本有 ${mistakeCount} 題待消滅！</h3>
+                  <p class="text-xs text-rose-700">答對就會自動從錯題本移除，考前先把這些弱點清零吧！</p>
+                </div>
+              </div>
+              <button onclick="startMode('mistakes')" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm transition-colors shadow-sm">
+                立即消滅錯題 →
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- 4 Core Exam Parts Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Part 1 -->
+            <div onclick="startMode('spelling')" class="cursor-pointer group bg-white rounded-3xl p-5 border border-indigo-100 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all">
+              <div class="flex items-start justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">✍️</div>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">10 題</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-800 mt-3">Part 1: 單字拼寫特訓</h3>
+              <p class="text-sm text-slate-500 mt-1">Spelling Quest — 看中文與首字母拼出 10 個必考單字，支援發音與字母提示。</p>
+            </div>
+
+            <!-- Part 2 -->
+            <div class="bg-white rounded-3xl p-5 border border-teal-100 shadow-sm hover:shadow-md hover:border-teal-300 transition-all flex flex-col justify-between">
+              <div onclick="startMode('definition')" class="cursor-pointer group">
+                <div class="flex items-start justify-between">
+                  <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">🧩</div>
+                  <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold">6 題 / 11 題</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-800 mt-3">Part 2: 單字定義配對</h3>
+                <p class="text-sm text-slate-500 mt-1">Definition Match — 讀英文定義選出正確單字，強化 Flyers Part 1 閱讀力。</p>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-100 flex gap-2">
+                <button onclick="startMode('definition')" class="flex-1 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 font-bold text-xs transition-colors">快速 6 題</button>
+                <button onclick="startMode('definition_all')" class="flex-1 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 font-bold text-xs transition-colors">挑戰全 11 題</button>
+              </div>
+            </div>
+
+            <!-- Part 3 & 4 -->
+            <div onclick="startMode('cloze')" class="cursor-pointer group bg-white rounded-3xl p-5 border border-amber-100 shadow-sm hover:shadow-md hover:border-amber-300 transition-all">
+              <div class="flex items-start justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">📚</div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">16 題</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-800 mt-3">Part 3 & 4: 閱讀與文法克漏字</h3>
+              <p class="text-sm text-slate-500 mt-1">Grammar & Story Cloze — 涵蓋野生動物園文法與海灘露營故事，每題附中文詳解。</p>
+            </div>
+
+            <!-- Part 5 -->
+            <div onclick="startMode('sentence')" class="cursor-pointer group bg-white rounded-3xl p-5 border border-purple-100 shadow-sm hover:shadow-md hover:border-purple-300 transition-all">
+              <div class="flex items-start justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">🧱</div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold">5 題</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-slate-800 mt-3">Part 5: 句型重組挑戰</h3>
+              <p class="text-sm text-slate-500 mt-1">Sentence Builder — 點選詞塊排出正確英文句子，練熟最高級、as well as 與 decided to。</p>
+            </div>
+          </div>
+
+          <!-- Footer Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-400">
+            <button onclick="openCheatSheet()" class="text-teal-600 hover:text-teal-700 font-bold flex items-center gap-1">
+              📖 打開考前重點小抄
+            </button>
+            <button onclick="resetProgress()" class="hover:text-rose-500 transition-colors">
+              重置學習紀錄
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestion() {
+      const app = document.getElementById('app');
+      const q = session.questions[session.index];
+      const progressPct = Math.round(((session.index) / session.questions.length) * 100);
+
+      let bodyHtml = '';
+      if (q.type === 'spelling') bodyHtml = renderSpellingBody(q);
+      else if (q.type === 'definition') bodyHtml = renderDefinitionBody(q);
+      else if (q.type === 'cloze') bodyHtml = renderClozeBody(q);
+      else if (q.type === 'sentence') bodyHtml = renderSentenceBody(q);
+
+      app.innerHTML = `
+        <div class="animate-pop max-w-2xl mx-auto">
+          <!-- Session Top Bar -->
+          <div class="flex items-center justify-between mb-3">
+            <button onclick="goHome()" class="text-sm font-bold text-slate-500 hover:text-indigo-600 flex items-center gap-1 transition-colors">
+              ← 返回主選單
+            </button>
+            <span class="text-sm font-bold text-indigo-700">${session.title}</span>
+            <span class="text-xs font-bold bg-white px-2.5 py-1 rounded-full border border-slate-200 text-slate-600">
+              ${session.index + 1} / ${session.questions.length}
+            </span>
+          </div>
+
+          <!-- Round Progress Bar -->
+          <div class="h-2 bg-slate-200/70 rounded-full overflow-hidden mb-5">
+            <div class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: ${progressPct}%"></div>
+          </div>
+
+          <!-- Question Card -->
+          <div id="question-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-indigo-100">
+            ${bodyHtml}
+            <div id="feedback-area" class="mt-5 hidden"></div>
+          </div>
+        </div>
+      `;
+
+      // Auto-focus spelling input
+      if (q.type === 'spelling') {
+        const inp = document.getElementById('spelling-input');
+        if (inp) inp.focus();
+      }
+    }
+
+    // --- Mode 1: Spelling ---
+    function renderSpellingBody(q) {
+      const revealedPrefix = q.word.slice(0, session.hintRevealed);
+      const maskedRest = '_'.repeat(Math.max(0, q.word.length - session.hintRevealed));
+      return `
+        <div class="text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-50 text-4xl mb-3">
+            ${q.emoji}
+          </div>
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-500 mb-1">Part 1 • Spelling</div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-slate-800">${q.zh}</h3>
+          <div class="mt-2 font-mono text-xl tracking-[0.25em] text-indigo-600 font-bold" id="spelling-hint-display">
+            ${revealedPrefix}${maskedRest}
+          </div>
+
+          <div class="mt-4 flex justify-center gap-2">
+            <button onclick="speak('${q.word}')" class="px-4 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 font-bold text-sm flex items-center gap-1.5 transition-colors">
+              🔊 聽發音 (Listen)
+            </button>
+            <button onclick="revealSpellingLetter()" id="btn-hint-letter" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-sm flex items-center gap-1.5 transition-colors">
+              💡 提示一個字母
+            </button>
+          </div>
+
+          <form onsubmit="checkSpelling(event)" class="mt-6 max-w-sm mx-auto">
+            <input
+              id="spelling-input"
+              type="text"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="輸入英文單字..."
+              class="w-full text-center text-xl font-bold tracking-wider px-4 py-3.5 rounded-2xl border-2 border-indigo-200 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-100 transition-all"
+            />
+            <button type="submit" id="btn-check-spelling" class="mt-3 w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-sm transition-colors">
+              送出答案 (Check)
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function revealSpellingLetter() {
+      if (session.answered) return;
+      const q = session.questions[session.index];
+      if (session.hintRevealed < q.word.length) {
+        session.hintRevealed++;
+        const revealedPrefix = q.word.slice(0, session.hintRevealed);
+        const maskedRest = '_'.repeat(Math.max(0, q.word.length - session.hintRevealed));
+        document.getElementById('spelling-hint-display').textContent = revealedPrefix + maskedRest;
+      }
+      const inp = document.getElementById('spelling-input');
+      if (inp) inp.focus();
+    }
+
+    function checkSpelling(e) {
+      e.preventDefault();
+      if (session.answered) {
+        nextQuestion();
+        return;
+      }
+      const q = session.questions[session.index];
+      const inp = document.getElementById('spelling-input');
+      const val = (inp.value || '').trim().toLowerCase();
+      if (!val) return;
+
+      const isCorrect = q.accept.includes(val);
+      inp.disabled = true;
+      document.getElementById('btn-check-spelling').classList.add('hidden');
+      document.getElementById('btn-hint-letter').disabled = true;
+
+      recordResult(q, isCorrect);
+      speak(q.word);
+
+      showFeedback(
+        isCorrect,
+        isCorrect ? `答對了！就是 "${q.word}" ✨` : `再記一下！正確拼法是：${q.word}`,
+        q.id === 'sp_10' ? '小提醒：英式拼法 centre 與美式拼法 center 都可以喔！' : `中文意思：${q.zh}`
+      );
+    }
+
+    // --- Mode 2: Definition Match ---
+    function renderDefinitionBody(q) {
+      return `
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold">Part 2 • Definition Match</span>
+            <button onclick="speak(\`${q.def.replace(/"/g, '\\"')}\`)" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 font-bold text-xs flex items-center gap-1 transition-colors">
+              🔊 朗讀題目
+            </button>
+          </div>
+          <p class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed bg-slate-50 p-5 rounded-2xl border border-slate-200/80">
+            "${q.def}"
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5" id="mc-options">
+            ${q._choices.map((opt, i) => `
+              <button
+                onclick="checkMultipleChoice('${opt.replace(/'/g, "\\'")}', this)"
+                class="tile-btn text-left px-5 py-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 font-bold text-base text-slate-700 flex items-center gap-3"
+              >
+                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + i)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Mode 3 & 4: Cloze ---
+    function renderClozeBody(q) {
+      const formattedPrompt = q.prompt.replace('___', '<span class="inline-block px-3 py-0.5 mx-1 rounded-lg bg-indigo-100 text-indigo-700 font-bold border-b-2 border-indigo-400">______</span>');
+      return `
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">Part 3 & 4 • ${q.tag}</span>
+            <button onclick="speak(\`${q.prompt.replace('___', 'blank').replace(/"/g, '\\"')}\`)" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 font-bold text-xs flex items-center gap-1 transition-colors">
+              🔊 朗讀句子
+            </button>
+          </div>
+          <p class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed bg-slate-50 p-5 rounded-2xl border border-slate-200/80">
+            ${formattedPrompt}
+          </p>
+          <div class="grid grid-cols-1 ${q._choices.length === 4 ? 'sm:grid-cols-2' : ''} gap-3 mt-5" id="mc-options">
+            ${q._choices.map((opt, i) => `
+              <button
+                onclick="checkMultipleChoice('${opt.replace(/'/g, "\\'")}', this)"
+                class="tile-btn text-left px-5 py-3.5 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 font-bold text-base text-slate-700 flex items-center gap-3"
+              >
+                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">${String.fromCharCode(65 + i)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkMultipleChoice(selected, btnEl) {
+      if (session.answered) return;
+      const q = session.questions[session.index];
+      const isCorrect = selected === q.answer;
+
+      // Highlight buttons
+      const buttons = document.querySelectorAll('#mc-options button');
+      buttons.forEach(b => {
+        b.disabled = true;
+        const text = b.querySelector('span:last-child').textContent;
+        if (text === q.answer) {
+          b.className = 'text-left px-5 py-3.5 rounded-2xl border-2 border-teal-500 bg-teal-50 font-bold text-base text-teal-800 flex items-center gap-3';
+        } else if (b === btnEl && !isCorrect) {
+          b.className = 'text-left px-5 py-3.5 rounded-2xl border-2 border-rose-400 bg-rose-50 font-bold text-base text-rose-700 flex items-center gap-3 animate-shake';
+        } else {
+          b.classList.add('opacity-50');
+        }
+      });
+
+      recordResult(q, isCorrect);
+      if (q.type === 'definition') {
+        speak(q.answer);
+        showFeedback(isCorrect, isCorrect ? `答對了！${q.answer} 🎉` : `正確答案是：${q.answer}`, q.zh);
+      } else {
+        showFeedback(isCorrect, isCorrect ? `答對了！正確填入 "${q.answer}" 🎉` : `正確答案是：${q.answer}`, q.explain);
+      }
+    }
+
+    // --- Mode 5: Sentence Builder ---
+    function renderSentenceBody(q) {
+      const answerHtml = session.sentenceAnswer.length === 0
+        ? `<span class="text-slate-400 text-sm font-medium">點擊下方詞塊，依序排成正確的英文句子...</span>`
+        : session.sentenceAnswer.map((tile, idx) => `
+            <button onclick="removeSentenceTile(${idx})" class="tile-btn px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm sm:text-base shadow-sm hover:bg-indigo-700">
+              ${tile.text}
+            </button>
+          `).join('');
+
+      const bankHtml = session.sentenceBank.map((tile, idx) => `
+        <button onclick="addSentenceTile(${idx})" class="tile-btn px-3.5 py-2 rounded-xl bg-white border-2 border-indigo-200 hover:border-indigo-400 hover:bg-indigo-50 text-slate-800 font-bold text-sm sm:text-base shadow-sm">
+          ${tile.text}
+        </button>
+      `).join('');
+
+      return `
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold">Part 5 • Sentence Builder</span>
+            <span class="text-xs font-semibold text-purple-600">${q.grammar}</span>
+          </div>
+          <p class="text-base font-bold text-slate-700 mb-4">中文提示：${q.zh}</p>
+
+          <!-- Answer Drop Area -->
+          <div id="sentence-answer-area" class="min-h-[76px] p-4 rounded-2xl bg-indigo-50/60 border-2 border-dashed border-indigo-200 flex flex-wrap items-center gap-2 mb-5">
+            ${answerHtml}
+          </div>
+
+          <!-- Word Bank -->
+          <div id="sentence-bank-area" class="flex flex-wrap gap-2.5 justify-center mb-6">
+            ${bankHtml}
+          </div>
+
+          <!-- Action Buttons -->
+          <div id="sentence-actions" class="flex gap-3">
+            <button onclick="clearSentence()" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm transition-colors">
+              清空重排
+            </button>
+            <button onclick="checkSentence()" class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-sm transition-colors">
+              檢查句子 (Check)
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function addSentenceTile(bankIdx) {
+      if (session.answered) return;
+      const tile = session.sentenceBank.splice(bankIdx, 1)[0];
+      session.sentenceAnswer.push(tile);
+      renderQuestion();
+    }
+
+    function removeSentenceTile(ansIdx) {
+      if (session.answered) return;
+      const tile = session.sentenceAnswer.splice(ansIdx, 1)[0];
+      session.sentenceBank.push(tile);
+      renderQuestion();
+    }
+
+    function clearSentence() {
+      if (session.answered) return;
+      session.sentenceBank = shuffle([...session.sentenceBank, ...session.sentenceAnswer]);
+      session.sentenceAnswer = [];
+      renderQuestion();
+    }
+
+    function checkSentence() {
+      if (session.answered) return;
+      const q = session.questions[session.index];
+      if (session.sentenceAnswer.length === 0) {
+        showToast('請先點選下方的詞塊來組句子喔！', 'bg-amber-600');
+        return;
+      }
+      const userSentence = session.sentenceAnswer.map(t => t.text).join(' ');
+      const correctSentence = q.chunks.join(' ');
+      const isCorrect = userSentence === correctSentence;
+
+      document.getElementById('sentence-actions').classList.add('hidden');
+      recordResult(q, isCorrect);
+      speak(correctSentence);
+
+      showFeedback(
+        isCorrect,
+        isCorrect ? '句子完全正確！太棒了！🎉' : `順序差一點點！正確句子：${correctSentence}`,
+        q.grammar
+      );
+    }
+
+    // --- Shared Feedback Box ---
+    function showFeedback(isCorrect, headline, detail) {
+      const area = document.getElementById('feedback-area');
+      const isLast = session.index + 1 >= session.questions.length;
+      area.className = `mt-5 p-4 rounded-2xl border-2 animate-pop ${
+        isCorrect ? 'bg-teal-50 border-teal-200 text-teal-900' : 'bg-rose-50 border-rose-200 text-rose-900'
+      }`;
+      area.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-base">${isCorrect ? '✅' : '💡'} ${headline}</div>
+            ${detail ? `<div class="text-sm mt-1 opacity-90">${detail}</div>` : ''}
+          </div>
+          <button onclick="nextQuestion()" id="btn-next-q" class="shrink-0 px-5 py-2.5 rounded-xl font-bold text-sm text-white shadow-sm transition-colors ${
+            isCorrect ? 'bg-teal-600 hover:bg-teal-700' : 'bg-rose-500 hover:bg-rose-600'
+          }">
+            ${isLast ? '查看成績結算 →' : '下一題 →'}
+          </button>
+        </div>
+      `;
+      area.classList.remove('hidden');
+      document.getElementById('btn-next-q').focus();
+    }
+
+    // --- End of Round Summary ---
+    function renderSummary() {
+      const app = document.getElementById('app');
+      const total = session.questions.length;
+      const accuracy = total > 0 ? Math.round((session.correctCount / total) * 100) : 100;
+      const trophy = accuracy === 100 ? '🏆' : accuracy >= 80 ? '🌟' : '💪';
+      const msg = accuracy === 100
+        ? '滿分通關！Cynthia 太厲害了！'
+        : accuracy >= 80
+        ? '表現超棒！只差一點點就滿分囉！'
+        : '很棒的練習！把錯題再特訓一次就穩了！';
+
+      const missedHtml = session.sessionMistakes.length > 0 ? `
+        <div class="mt-6 text-left bg-rose-50/70 border border-rose-200 rounded-2xl p-4">
+          <h4 class="font-bold text-rose-900 text-sm mb-2">📌 本回合需加強的題目（已自動加入錯題本）：</h4>
+          <ul class="space-y-1.5 text-sm text-rose-800">
+            ${session.sessionMistakes.map(m => {
+              if (m.type === 'spelling') return `<li>• <strong>${m.word}</strong> (${m.zh})</li>`;
+              if (m.type === 'definition') return `<li>• <strong>${m.answer}</strong> — ${m.zh}</li>`;
+              if (m.type === 'cloze') return `<li>• <strong>${m.answer}</strong> — ${m.explain}</li>`;
+              return `<li>• <strong>${m.chunks.join(' ')}</strong></li>`;
+            }).join('')}
+          </ul>
+        </div>
+      ` : '';
+
+      app.innerHTML = `
+        <div class="animate-pop max-w-xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-indigo-100 text-center">
+          <div class="text-6xl mb-3">${trophy}</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">${msg}</h2>
+          <p class="text-sm text-slate-500 mt-1">${session.title}</p>
+
+          <div class="grid grid-cols-3 gap-3 mt-6">
+            <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-100">
+              <div class="text-xs font-bold text-indigo-500">正確率</div>
+              <div class="text-2xl font-display font-bold text-indigo-700 mt-0.5">${accuracy}%</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-100">
+              <div class="text-xs font-bold text-teal-500">答對題數</div>
+              <div class="text-2xl font-display font-bold text-teal-700 mt-0.5">${session.correctCount}/${total}</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-100">
+              <div class="text-xs font-bold text-amber-600">獲得星星</div>
+              <div class="text-2xl font-display font-bold text-amber-600 mt-0.5">+${session.earnedStars}</div>
+            </div>
+          </div>
+
+          ${missedHtml}
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <button onclick="startMode('${session.mode}')" class="flex-1 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-sm transition-colors">
+              🔄 再玩一次 (重新洗牌)
+            </button>
+            ${state.mistakeIds.length > 0 && session.mode !== 'mistakes' ? `
+              <button onclick="startMode('mistakes')" class="flex-1 py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-base shadow-sm transition-colors">
+                🎯 立即特訓錯題 (${state.mistakeIds.length})
+              </button>
+            ` : ''}
+            <button onclick="goHome()" class="px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base transition-colors">
+              回主選單
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. CHEAT SHEET MODAL & RESET
+    // =========================================================================
+    function openCheatSheet() {
+      const grid = document.getElementById('cheat-words-grid');
+      grid.innerHTML = DATA.spelling.map(w => `
+        <button onclick="speak('${w.word}')" class="flex items-center justify-between p-3 rounded-xl bg-indigo-50/70 hover:bg-indigo-100 border border-indigo-100 text-left transition-colors">
+          <div>
+            <div class="font-bold text-indigo-950 text-sm sm:text-base">${w.emoji} ${w.word}</div>
+            <div class="text-xs text-slate-500">${w.zh}</div>
+          </div>
+          <span class="text-indigo-500 text-sm">🔊</span>
+        </button>
+      `).join('');
+      document.getElementById('cheat-sheet-modal').classList.remove('hidden');
+    }
+
+    function closeCheatSheet() {
+      document.getElementById('cheat-sheet-modal').classList.add('hidden');
+    }
+
+    function resetProgress() {
+      state = { stars: 0, streak: 0, masteredIds: [], mistakeIds: [], soundEnabled: state.soundEnabled };
+      saveState();
+      showToast('已重置所有學習紀錄', 'bg-slate-700');
+      renderHome();
+    }
+
+    // Initialize App
+    window.onload = function () {
+      updateDashboard();
+      renderHome();
+    };
+  </script>
+</body>
+</html>
