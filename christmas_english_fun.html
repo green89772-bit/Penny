@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Santa's English Adventure 聖誕英語大冒險</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入適合兒童閱讀的圓體英文字型 Nunito 與繁體中文字型 Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* 設定全站字體與背景雪花動畫 */
+    body {
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(180deg, #103727 0%, #1a4d38 45%, #236147 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 飄落雪花動畫 */
+    .snowflake {
+      position: fixed;
+      top: -10%;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 1.2rem;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0vh) rotate(0deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(115vh) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+
+    /* 彈跳與搖晃回饋動畫 */
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      70% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-6deg); }
+      75% { transform: rotate(6deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .animate-wiggle {
+      animation: wiggle 0.4s ease-in-out;
+    }
+
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* 立體糖果按鈕效果 */
+    .btn-3d {
+      transition: all 0.12s ease;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    /* 聖誕紅白條紋邊框 */
+    .candy-border {
+      background: repeating-linear-gradient(
+        45deg,
+        #d42426,
+        #d42426 14px,
+        #ffffff 14px,
+        #ffffff 28px
+      );
+      padding: 6px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 flex flex-col items-center justify-between p-3 sm:p-6">
+
+  <!-- 背景雪花容器 -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- 頂部狀態列：標題、星星收集進度、音效開關 -->
+  <header class="w-full max-w-3xl z-10 flex items-center justify-between bg-white/95 backdrop-blur-sm rounded-3xl px-4 py-3 shadow-xl border-4 border-amber-300 mb-4">
+    <button onclick="goHome()" class="flex items-center gap-2 text-left group focus:outline-none">
+      <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">🎅</span>
+      <div>
+        <h1 class="text-lg sm:text-2xl font-black text-red-600 leading-tight">Santa's English</h1>
+        <p class="text-xs sm:text-sm font-bold text-emerald-700">二年級聖誕英語小挑戰</p>
+      </div>
+    </button>
+
+    <!-- 星星計分板 -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-400 px-3 sm:px-4 py-1.5 rounded-full">
+        <span class="text-xl sm:text-2xl animate-pulse">⭐</span>
+        <span id="star-count" class="text-lg sm:text-2xl font-black text-amber-600">0</span>
+      </div>
+      <button id="sound-toggle" onclick="toggleSound()" title="開關音效" class="bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-400 text-emerald-800 p-2 sm:p-2.5 rounded-full text-xl transition">
+        🔊
+      </button>
+    </div>
+  </header>
+
+  <!-- 主遊戲畫面容器 -->
+  <main id="app-container" class="w-full max-w-3xl z-10 flex-1 flex flex-col justify-center">
+    <!-- 動態內容將由 JavaScript 渲染於此 -->
+  </main>
+
+  <!-- 底部可愛聖誕裝飾列 -->
+  <footer class="w-full max-w-3xl z-10 mt-4 text-center text-white/90 text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-2">
+    <span>🎄 點擊喇叭圖示 🔊 可以聽英文發音喔！</span>
+    <span class="hidden sm:inline">•</span>
+    <span>🎁 收集星星點亮聖誕樹！</span>
+  </footer>
+
+  <!-- 鼓勵訊息彈出提示 (取代 alert) -->
+  <div id="toast-banner" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform scale-90">
+    <div id="toast-content" class="bg-amber-400 text-slate-900 font-black text-xl sm:text-2xl px-6 py-3 rounded-full shadow-2xl border-4 border-white flex items-center gap-2">
+      <span>🌟</span>
+      <span id="toast-text">Awesome! 太棒了！</span>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 遊戲資料庫 (依據考卷與指定單字設計)
+    // ==========================================
+
+    // 核心單字庫：包含職業 (a/an) 與 oa 自然發音單字
+    const VOCAB_DATA = [
+      {
+        id: 'pilot',
+        word: 'pilot',
+        phrase: 'a pilot',
+        zh: '飛行員',
+        emoji: '✈️',
+        personEmoji: '👨‍✈️',
+        category: 'job',
+        article: 'a',
+        hint: '開飛機的人 (p - i - l - o - t)'
+      },
+      {
+        id: 'zookeeper',
+        word: 'zookeeper',
+        phrase: 'a zookeeper',
+        zh: '動物園管理員',
+        emoji: '🦁',
+        personEmoji: '🧑‍🌾',
+        category: 'job',
+        article: 'a',
+        hint: '照顧動物的人 (z - o - o - k - e - e - p - e - r)'
+      },
+      {
+        id: 'astronomer',
+        word: 'astronomer',
+        phrase: 'an astronomer',
+        zh: '天文學家',
+        emoji: '🔭',
+        personEmoji: '👩‍🚀',
+        category: 'job',
+        article: 'an',
+        hint: '用望遠鏡看星星的人 (a 開頭要用 an)'
+      },
+      {
+        id: 'baseball player',
+        word: 'baseball player',
+        phrase: 'a baseball player',
+        zh: '棒球選手',
+        emoji: '⚾',
+        personEmoji: '🧢',
+        category: 'job',
+        article: 'a',
+        hint: '打棒球的人'
+      },
+      {
+        id: 'toast',
+        word: 'toast',
+        phrase: 'toast',
+        zh: '吐司麵包',
+        emoji: '🍞',
+        personEmoji: '🍞',
+        category: 'oa',
+        article: '',
+        hint: 'oa 發長音 /o/ 的早餐麵包 (t - o - a - s - t)'
+      },
+      {
+        id: 'load',
+        word: 'load',
+        phrase: 'load',
+        zh: '裝載貨物 / 一車貨',
+        emoji: '🚚',
+        personEmoji: '📦',
+        category: 'oa',
+        article: '',
+        hint: 'oa 發長音 /o/，把禮物裝上雪橇 (l - o - a - d)'
+      },
+      {
+        id: 'soak',
+        word: 'soak',
+        phrase: 'soak',
+        zh: '浸泡 / 泡澡',
+        emoji: '🛁',
+        personEmoji: '🫧',
+        category: 'oa',
+        article: '',
+        hint: 'oa 發長音 /o/，泡在熱水裡 (s - o - a - k)'
+      },
+      {
+        id: 'office worker',
+        word: 'office worker',
+        phrase: 'an office worker',
+        zh: '上班族',
+        emoji: '💼',
+        personEmoji: '👩‍💼',
+        category: 'job',
+        article: 'an',
+        hint: '在辦公室工作的人 (o 開頭要用 an)'
+      },
+      {
+        id: 'chef',
+        word: 'chef',
+        phrase: 'a chef',
+        zh: '廚師',
+        emoji: '🍳',
+        personEmoji: '👨‍🍳',
+        category: 'job',
+        article: 'a',
+        hint: '煮美味大餐的人 (c - h - e - f)'
+      }
+    ];
+
+    // 考卷文法句型練習題 (a / an 與 He's / She's)
+    const GRAMMAR_QUESTIONS = [
+      {
+        emoji: '🔭👩‍🚀',
+        questionTop: 'What does your mother do?',
+        sentenceBefore: "She's",
+        sentenceAfter: 'astronomer.',
+        options: ['a', 'an'],
+        answer: 'an',
+        zhHint: 'astronomer 是母音 a 開頭，前面要加 an 喔！',
+        fullSpeech: "What does your mother do? She's an astronomer."
+      },
+      {
+        emoji: '✈️👨‍✈️',
+        questionTop: 'What does your father do?',
+        sentenceBefore: "He's",
+        sentenceAfter: 'pilot.',
+        options: ['a', 'an'],
+        answer: 'a',
+        zhHint: 'pilot 是子音 p 開頭，前面加 a！',
+        fullSpeech: "What does your father do? He's a pilot."
+      },
+      {
+        emoji: '💼👩‍💼',
+        questionTop: 'What does your mother do?',
+        sentenceBefore: "My mother is",
+        sentenceAfter: 'office worker.',
+        options: ['a', 'an'],
+        answer: 'an',
+        zhHint: 'office 是母音 o 開頭，前面要加 an 喔！',
+        fullSpeech: "My mother is an office worker."
+      },
+      {
+        emoji: '🦁🧑‍🌾',
+        questionTop: 'What does your brother do?',
+        sentenceBefore: "He's",
+        sentenceAfter: 'zookeeper.',
+        options: ['a', 'an'],
+        answer: 'a',
+        zhHint: 'zookeeper 是子音 z 開頭，前面加 a！',
+        fullSpeech: "What does your brother do? He's a zookeeper."
+      },
+      {
+        emoji: '⚾🧢',
+        questionTop: 'What does your brother do?',
+        sentenceBefore: "He's",
+        sentenceAfter: 'baseball player.',
+        options: ['a', 'an'],
+        answer: 'a',
+        zhHint: 'baseball 是子音 b 開頭，前面加 a！',
+        fullSpeech: "What does your brother do? He's a baseball player."
+      },
+      {
+        emoji: '👨🍳',
+        questionTop: 'What does your father do?',
+        sentenceBefore: "",
+        sentenceAfter: 'a chef.',
+        options: ["He's", "She's"],
+        answer: "He's",
+        zhHint: 'father (爸爸) 是男生，要用 He\'s！',
+        fullSpeech: "What does your father do? He's a chef."
+      },
+      {
+        emoji: '👩✈️',
+        questionTop: 'What does your mother do?',
+        sentenceBefore: "",
+        sentenceAfter: 'a pilot.',
+        options: ["He's", "She's"],
+        answer: "She's",
+        zhHint: 'mother (媽媽) 是女生，要用 She\'s！',
+        fullSpeech: "What does your mother do? She's a pilot."
+      },
+      {
+        emoji: '👦🔭',
+        questionTop: 'What does your brother do?',
+        sentenceBefore: "",
+        sentenceAfter: 'an astronomer.',
+        options: ["He's", "She's"],
+        answer: "He's",
+        zhHint: 'brother (哥哥/弟弟) 是男生，要用 He\'s！',
+        fullSpeech: "What does your brother do? He's an astronomer."
+      }
+    ];
+
+    // 拼字小幫手題庫 (專注於核心單字與 oa 自然發音)
+    const SPELLING_WORDS = [
+      { word: 'pilot', zh: '飛行員', emoji: '✈️', tip: 'p - i - l - o - t' },
+      { word: 'toast', zh: '吐司 (oa發音)', emoji: '🍞', tip: 't - o - a - s - t' },
+      { word: 'load', zh: '裝載貨物 (oa發音)', emoji: '🚚', tip: 'l - o - a - d' },
+      { word: 'soak', zh: '浸泡/泡澡 (oa發音)', emoji: '🛁', tip: 's - o - a - k' },
+      { word: 'chef', zh: '廚師', emoji: '👨‍🍳', tip: 'c - h - e - f' },
+      { word: 'zookeeper', zh: '動物園管理員', emoji: '🦁', tip: 'zoo + keeper' },
+      { word: 'astronomer', zh: '天文學家', emoji: '🔭', tip: 'astro + nomer' }
+    ];
+
+    // ==========================================
+    // 2. 遊戲狀態管理
+    // ==========================================
+    let state = {
+      stars: 0,
+      soundEnabled: true,
+      currentScreen: 'home', // 'home' | 'cards' | 'vocabGame' | 'grammarGame' | 'spellingGame'
+      // 單字配對關卡狀態
+      vocabQueue: [],
+      vocabIndex: 0,
+      vocabOptions: [],
+      vocabAnswered: false,
+      // 文法雪橇關卡狀態
+      grammarQueue: [],
+      grammarIndex: 0,
+      grammarAnswered: false,
+      // 拼字聖誕樹關卡狀態
+      spellingQueue: [],
+      spellingIndex: 0,
+      spellingLetters: [], // { char, id, used }
+      spellingInput: [],   // { char, sourceId }
+      spellingSolved: false
+    };
+
+    // ==========================================
+    // 3. 音效與英文語音朗讀 (Web Audio & Speech API)
+    // ==========================================
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // 播放叮咚答對音效 (聖誕鈴鐺感)
+    function playSuccessSound() {
+      if (!state.soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.08);
+          gain.gain.setValueAtTime(0.18, audioCtx.currentTime + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.08 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + idx * 0.08);
+          osc.stop(audioCtx.currentTime + idx * 0.08 + 0.36);
+        });
+      } catch (e) {
+        console.warn('Audio play error', e);
+      }
+    }
+
+    // 播放溫和的再試一次音效
+    function playTryAgainSound() {
+      if (!state.soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+        osc.frequency.linearRampToValueAtTime(220, audioCtx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.26);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.27);
+      } catch (e) {
+        console.warn('Audio play error', e);
+      }
+    }
+
+    // 英文語音朗讀 (適合兒童的清晰語速)
+    function speakEnglish(text) {
+      if (!state.soundEnabled) return;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.85; // 稍慢一點，讓二年級小朋友聽得更清楚
+        utterance.pitch = 1.1; // 親切明亮的音調
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const btn = document.getElementById('sound-toggle');
+      btn.textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (state.soundEnabled) {
+        speakEnglish('Let\'s play!');
+      }
+    }
+
+    // 增加星星並顯示鼓勵橫幅
+    function addStar(amount = 1, message = 'Great job! 太棒了！') {
+      state.stars += amount;
+      document.getElementById('star-count').textContent = state.stars;
+      showToast(message);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const textEl = document.getElementById('toast-text');
+      textEl.textContent = msg;
+      banner.classList.remove('opacity-0', 'scale-90');
+      banner.classList.add('opacity-100', 'scale-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'scale-100');
+        banner.classList.add('opacity-0', 'scale-90');
+      }, 1600);
+    }
+
+    // 陣列洗牌小工具
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // ==========================================
+    // 4. 畫面路由與渲染邏輯
+    // ==========================================
+    function goHome() {
+      state.currentScreen = 'home';
+      render();
+    }
+
+    // 畫面 1：首頁大廳 (選擇遊戲模式 + 聖誕樹成長進度)
+    function renderHome() {
+      // 根據星星數量決定聖誕樹上的裝飾數量
+      const ornaments = ['🔴', '🟡', '🔵', '🔔', '🎀', '🍬', '⭐'];
+      const unlockedCount = Math.min(state.stars, 12);
+      let ornamentBadges = '';
+      for (let i = 0; i < unlockedCount; i++) {
+        ornamentBadges += `<span class="inline-block text-xl sm:text-2xl animate-bounce" style="animation-delay: ${i * 0.1}s">${ornaments[i % ornaments.length]}</span>`;
+      }
+
+      return `
+        <div class="animate-pop bg-amber-50/95 rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-red-500 text-center">
+          <!-- 聖誕歡迎橫幅 -->
+          <div class="inline-block bg-red-600 text-white font-black text-xs sm:text-sm px-4 py-1 rounded-full mb-3 shadow">
+            🎄 Merry Christmas! 快樂學英文 🎄
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-black text-emerald-900 mb-2">
+            選擇一個聖誕任務吧！
+          </h2>
+          <p class="text-slate-600 font-bold text-sm sm:text-base mb-6">
+            先看看單字卡，再挑戰三個小遊戲收集星星！
+          </p>
+
+          <!-- 四大遊戲入口卡片 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <!-- 0. 單字發音卡 (先預習) -->
+            <button onclick="startFlashcards()" class="btn-3d bg-amber-400 hover:bg-amber-300 text-slate-900 rounded-3xl p-5 text-left flex items-center gap-4 border-4 border-white">
+              <div class="text-4xl sm:text-5xl bg-white/80 p-3 rounded-2xl shadow-inner">📖</div>
+              <div>
+                <div class="text-xs font-black text-amber-900 uppercase tracking-wider">Step 1 • 聽聽看</div>
+                <div class="text-xl sm:text-2xl font-black text-slate-900">聖誕單字卡</div>
+                <div class="text-xs sm:text-sm font-bold text-slate-700">點擊圖卡聽標準發音</div>
+              </div>
+            </button>
+
+            <!-- 1. 聖誕禮物配對 -->
+            <button onclick="startVocabGame()" class="btn-3d bg-red-500 hover:bg-red-400 text-white rounded-3xl p-5 text-left flex items-center gap-4 border-4 border-white">
+              <div class="text-4xl sm:text-5xl bg-white/90 p-3 rounded-2xl shadow-inner">🎁</div>
+              <div>
+                <div class="text-xs font-black text-red-100 uppercase tracking-wider">Game 1 • 聽力與單字</div>
+                <div class="text-xl sm:text-2xl font-black">禮物配對樂</div>
+                <div class="text-xs sm:text-sm font-bold text-red-100">找出正確的職業與 oa 單字</div>
+              </div>
+            </button>
+
+            <!-- 2. 馴鹿文法雪橇 -->
+            <button onclick="startGrammarGame()" class="btn-3d bg-emerald-600 hover:bg-emerald-500 text-white rounded-3xl p-5 text-left flex items-center gap-4 border-4 border-white">
+              <div class="text-4xl sm:text-5xl bg-white/90 p-3 rounded-2xl shadow-inner">🦌</div>
+              <div>
+                <div class="text-xs font-black text-emerald-100 uppercase tracking-wider">Game 2 • 考卷句型</div>
+                <div class="text-xl sm:text-2xl font-black">馴鹿句型雪橇</div>
+                <div class="text-xs sm:text-sm font-bold text-emerald-100">練習 a / an 與 He's / She's</div>
+              </div>
+            </button>
+
+            <!-- 3. 聖誕樹拼字 -->
+            <button onclick="startSpellingGame()" class="btn-3d bg-sky-500 hover:bg-sky-400 text-white rounded-3xl p-5 text-left flex items-center gap-4 border-4 border-white">
+              <div class="text-4xl sm:text-5xl bg-white/90 p-3 rounded-2xl shadow-inner">🎄</div>
+              <div>
+                <div class="text-xs font-black text-sky-100 uppercase tracking-wider">Game 3 • 拼字小高手</div>
+                <div class="text-xl sm:text-2xl font-black">點亮拼字樹</div>
+                <div class="text-xs sm:text-sm font-bold text-sky-100">pilot, toast, load, soak...</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- 星星聖誕樹獎勵區 -->
+          <div class="bg-emerald-900/10 rounded-2xl p-4 border-2 border-emerald-700/20">
+            <div class="flex items-center justify-center gap-2 mb-1">
+              <span class="text-2xl">🎄</span>
+              <span class="font-black text-emerald-900 text-sm sm:text-base">
+                我的聖誕裝飾樹 (${state.stars} 顆星星)
+              </span>
+            </div>
+            <div class="min-h-[36px] flex flex-wrap items-center justify-center gap-1.5">
+              ${state.stars === 0
+                ? '<span class="text-xs sm:text-sm font-bold text-slate-500">玩遊戲答對題目，就可以掛上漂亮的聖誕裝飾喔！</span>'
+                : ornamentBadges}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 5. 模式 0：聖誕單字卡 (點擊發音)
+    // ==========================================
+    function startFlashcards() {
+      state.currentScreen = 'cards';
+      speakEnglish('Tap a card to listen!');
+      render();
+    }
+
+    function renderFlashcards() {
+      const cardsHtml = VOCAB_DATA.map(item => `
+        <button onclick="speakEnglish('${item.phrase}')" class="btn-3d bg-white hover:bg-amber-50 rounded-3xl p-4 border-4 ${item.category === 'oa' ? 'border-sky-300' : 'border-red-300'} flex flex-col items-center justify-between text-center group">
+          <div class="w-full flex justify-between items-center mb-1">
+            <span class="text-xs font-black px-2.5 py-0.5 rounded-full ${item.category === 'oa' ? 'bg-sky-100 text-sky-700' : 'bg-red-100 text-red-700'}">
+              ${item.category === 'oa' ? 'oa 發音' : '職業單字'}
+            </span>
+            <span class="text-lg group-hover:scale-125 transition-transform">🔊</span>
+          </div>
+          <div class="text-5xl sm:text-6xl my-2 group-hover:animate-wiggle">${item.emoji}</div>
+          <div class="text-lg sm:text-xl font-black text-slate-900 leading-tight">${item.phrase}</div>
+          <div class="text-sm font-bold text-emerald-700 mt-1">${item.zh}</div>
+        </button>
+      `).join('');
+
+      return `
+        <div class="animate-pop bg-amber-50/95 rounded-3xl p-5 sm:p-6 shadow-2xl border-4 border-amber-400">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="goHome()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-black px-4 py-2 rounded-2xl text-sm sm:text-base">
+              ⬅️ 回主選單
+            </button>
+            <h2 class="text-xl sm:text-2xl font-black text-emerald-900">📖 聖誕單字發音卡</h2>
+            <div class="w-16"></div>
+          </div>
+
+          <p class="text-center text-sm sm:text-base font-bold text-slate-600 mb-4">
+            點一點卡片，跟著聖誕老公公一起大聲念出來！🗣️
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-5">
+            ${cardsHtml}
+          </div>
+
+          <div class="text-center">
+            <button onclick="startVocabGame()" class="btn-3d bg-red-500 hover:bg-red-400 text-white font-black text-lg sm:text-xl px-8 py-3 rounded-full border-4 border-white">
+              準備好了！去玩禮物配對 🎁 ➡️
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 6. 模式 1：聖誕禮物配對 (聽音辨字 + 圖片)
+    // ==========================================
+    function startVocabGame() {
+      state.currentScreen = 'vocabGame';
+      state.vocabQueue = shuffleArray(VOCAB_DATA);
+      state.vocabIndex = 0;
+      setupVocabQuestion();
+      render();
+    }
+
+    function setupVocabQuestion() {
+      state.vocabAnswered = false;
+      const current = state.vocabQueue[state.vocabIndex];
+      // 挑選 2 個干擾選項 + 1 個正確答案 = 3 個大按鈕 (適合二年級)
+      const others = shuffleArray(VOCAB_DATA.filter(v => v.id !== current.id)).slice(0, 2);
+      state.vocabOptions = shuffleArray([current, ...others]);
+      setTimeout(() => speakEnglish(current.phrase), 300);
+    }
+
+    function checkVocabAnswer(selectedId, btnElement) {
+      if (state.vocabAnswered) return;
+      const current = state.vocabQueue[state.vocabIndex];
+
+      if (selectedId === current.id) {
+        state.vocabAnswered = true;
+        playSuccessSound();
+        speakEnglish(current.phrase);
+        addStar(1, `答對了！${current.phrase} 🎉`);
+        render();
+      } else {
+        playTryAgainSound();
+        btnElement.classList.add('animate-wiggle', 'bg-rose-100', 'border-rose-400');
+        showToast('再聽一次看看喔！加油 💪');
+        speakEnglish(current.phrase);
+      }
+    }
+
+    function nextVocabQuestion() {
+      if (state.vocabIndex + 1 < state.vocabQueue.length) {
+        state.vocabIndex++;
+        setupVocabQuestion();
+        render();
+      } else {
+        // 全部完成，給予額外獎勵並回首頁
+        playSuccessSound();
+        addStar(2, '🏆 禮物配對全破關！+2 顆星星！');
+        goHome();
+      }
+    }
+
+    function renderVocabGame() {
+      const current = state.vocabQueue[state.vocabIndex];
+      const total = state.vocabQueue.length;
+
+      const optionsHtml = state.vocabOptions.map(opt => {
+        const isCorrect = opt.id === current.id;
+        let cardStyle = 'bg-white hover:bg-amber-50 border-amber-300 text-slate-900';
+        if (state.vocabAnswered) {
+          if (isCorrect) {
+            cardStyle = 'bg-emerald-500 border-emerald-200 text-white scale-105';
+          } else {
+            cardStyle = 'bg-slate-100 border-slate-200 text-slate-400 opacity-60';
+          }
+        }
+
+        return `
+          <button onclick="checkVocabAnswer('${opt.id}', this)" class="btn-3d rounded-3xl p-4 sm:p-6 border-4 ${cardStyle} flex flex-col items-center justify-center gap-2 transition-all">
+            <span class="text-4xl sm:text-5xl">${opt.emoji}</span>
+            <span class="text-xl sm:text-2xl font-black">${opt.phrase}</span>
+            ${state.vocabAnswered && isCorrect ? `<span class="text-sm font-bold bg-white/25 px-3 py-0.5 rounded-full">${opt.zh}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="animate-pop bg-amber-50/95 rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-red-500 text-center">
+          <!-- 頂部進度 -->
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="goHome()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-black px-3.5 py-2 rounded-2xl text-sm">
+              ⬅️ 返回
+            </button>
+            <div class="bg-red-100 text-red-700 font-black px-4 py-1.5 rounded-full text-sm sm:text-base">
+              🎁 第 ${state.vocabIndex + 1} / ${total} 題
+            </div>
+            <div class="w-16"></div>
+          </div>
+
+          <!-- 題目提示區 -->
+          <div class="bg-white rounded-3xl p-5 border-4 border-emerald-200 mb-6 shadow-inner">
+            <p class="text-sm sm:text-base font-bold text-emerald-700 mb-2">
+              聽聽看聖誕老公公說哪個單字？
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div class="text-6xl sm:text-7xl animate-float">${current.emoji}</div>
+              <button onclick="speakEnglish('${current.phrase}')" class="btn-3d bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-xl sm:text-2xl px-6 py-4 rounded-3xl border-4 border-white flex items-center gap-2">
+                <span>🔊</span>
+                <span>再聽一次</span>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-slate-500 mt-3">
+              💡 提示：${current.zh}
+            </p>
+          </div>
+
+          <!-- 三個大選項 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            ${optionsHtml}
+          </div>
+
+          <!-- 下一題按鈕 -->
+          ${state.vocabAnswered ? `
+            <button onclick="nextVocabQuestion()" class="animate-pop btn-3d bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xl px-10 py-4 rounded-full border-4 border-white">
+              ${state.vocabIndex + 1 < total ? '下一題 ➡️' : '完成領獎 🏆'}
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 7. 模式 2：馴鹿句型雪橇 (a/an 與 He's/She's)
+    // ==========================================
+    function startGrammarGame() {
+      state.currentScreen = 'grammarGame';
+      state.grammarQueue = shuffleArray(GRAMMAR_QUESTIONS);
+      state.grammarIndex = 0;
+      state.grammarAnswered = false;
+      setTimeout(() => speakEnglish(state.grammarQueue[0].questionTop), 300);
+      render();
+    }
+
+    function checkGrammarAnswer(choice, btnElement) {
+      if (state.grammarAnswered) return;
+      const current = state.grammarQueue[state.grammarIndex];
+
+      if (choice === current.answer) {
+        state.grammarAnswered = true;
+        playSuccessSound();
+        speakEnglish(current.fullSpeech);
+        addStar(1, 'Sentence Master! 句型完全正確！🌟');
+        render();
+      } else {
+        playTryAgainSound();
+        btnElement.classList.add('animate-wiggle', 'bg-rose-100', 'border-rose-400');
+        showToast(current.zhHint);
+      }
+    }
+
+    function nextGrammarQuestion() {
+      if (state.grammarIndex + 1 < state.grammarQueue.length) {
+        state.grammarIndex++;
+        state.grammarAnswered = false;
+        const nextQ = state.grammarQueue[state.grammarIndex];
+        setTimeout(() => speakEnglish(nextQ.questionTop), 300);
+        render();
+      } else {
+        playSuccessSound();
+        addStar(2, '🦌 馴鹿句型雪橇全破關！+2 顆星星！');
+        goHome();
+      }
+    }
+
+    function renderGrammarGame() {
+      const current = state.grammarQueue[state.grammarIndex];
+      const total = state.grammarQueue.length;
+
+      const optionsHtml = current.options.map(opt => {
+        const isCorrect = opt === current.answer;
+        let btnClass = 'bg-white hover:bg-amber-50 border-emerald-400 text-emerald-900';
+        if (state.grammarAnswered) {
+          if (isCorrect) {
+            btnClass = 'bg-emerald-500 border-white text-white scale-105';
+          } else {
+            btnClass = 'bg-slate-100 border-slate-200 text-slate-400 opacity-50';
+          }
+        }
+        return `
+          <button onclick="checkGrammarAnswer('${opt.replace("'", "\\'")}', this)" class="btn-3d rounded-3xl py-5 px-8 border-4 ${btnClass} text-3xl sm:text-4xl font-black min-w-[140px]">
+            ${opt}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="animate-pop bg-amber-50/95 rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-emerald-600 text-center">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="goHome()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-black px-3.5 py-2 rounded-2xl text-sm">
+              ⬅️ 返回
+            </button>
+            <div class="bg-emerald-100 text-emerald-800 font-black px-4 py-1.5 rounded-full text-sm sm:text-base">
+              🦌 第 ${state.grammarIndex + 1} / ${total} 題
+            </div>
+            <button onclick="speakEnglish('${current.fullSpeech.replace("'", "\\'")}')" class="btn-3d bg-amber-300 text-slate-900 font-black px-3 py-1.5 rounded-2xl text-sm">
+              🔊 聽句子
+            </button>
+          </div>
+
+          <!-- 問答對話框 -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border-4 border-red-200 mb-6 shadow-inner">
+            <div class="text-5xl sm:text-6xl mb-3">${current.emoji}</div>
+            <!-- 問句 -->
+            <div class="inline-flex items-center gap-2 bg-sky-100 text-sky-900 font-black text-base sm:text-xl px-4 py-2 rounded-2xl mb-4">
+              <span>❓ ${current.questionTop}</span>
+              <button onclick="speakEnglish('${current.questionTop.replace("'", "\\'")}')" class="text-lg">🔊</button>
+            </div>
+
+            <!-- 答句填空 -->
+            <div class="text-2xl sm:text-4xl font-black text-slate-800 flex flex-wrap items-center justify-center gap-2 sm:gap-3 my-2">
+              ${current.sentenceBefore ? `<span>${current.sentenceBefore}</span>` : ''}
+              <span class="inline-block min-w-[90px] px-4 py-1 rounded-2xl border-b-4 ${state.grammarAnswered ? 'bg-emerald-100 border-emerald-500 text-emerald-700' : 'bg-amber-100 border-amber-400 text-amber-600'}">
+                ${state.grammarAnswered ? current.answer : '___'}
+              </span>
+              <span>${current.sentenceAfter}</span>
+            </div>
+
+            <p class="text-xs sm:text-sm font-bold text-slate-500 mt-4">
+              💡 小提醒：${current.zhHint}
+            </p>
+          </div>
+
+          <!-- 二選一大按鈕 -->
+          <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-6">
+            ${optionsHtml}
+          </div>
+
+          ${state.grammarAnswered ? `
+            <button onclick="nextGrammarQuestion()" class="animate-pop btn-3d bg-red-500 hover:bg-red-400 text-white font-black text-xl px-10 py-4 rounded-full border-4 border-white">
+              ${state.grammarIndex + 1 < total ? '下一題 ➡️' : '完成領獎 🏆'}
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 8. 模式 3：點亮拼字樹 (點擊字母拼出單字)
+    // ==========================================
+    function startSpellingGame() {
+      state.currentScreen = 'spellingGame';
+      state.spellingQueue = shuffleArray(SPELLING_WORDS);
+      state.spellingIndex = 0;
+      setupSpellingWord();
+      render();
+    }
+
+    function setupSpellingWord() {
+      const current = state.spellingQueue[state.spellingIndex];
+      state.spellingSolved = false;
+      state.spellingInput = [];
+      const chars = current.word.split('').map((ch, idx) => ({
+        char: ch,
+        id: idx,
+        used: false
+      }));
+      state.spellingLetters = shuffleArray(chars);
+      setTimeout(() => speakEnglish(current.word), 300);
+    }
+
+    function pickLetter(letterId) {
+      if (state.spellingSolved) return;
+      const letterObj = state.spellingLetters.find(l => l.id === letterId);
+      if (!letterObj || letterObj.used) return;
+
+      const current = state.spellingQueue[state.spellingIndex];
+      const targetChar = current.word[state.spellingInput.length];
+
+      // 溫和引導：如果點錯字母，給出提示而不是讓孩子卡關
+      if (letterObj.char !== targetChar) {
+        playTryAgainSound();
+        showToast(`下一個字母是 "${targetChar}" 喔！再試試看 ✨`);
+        return;
+      }
+
+      letterObj.used = true;
+      state.spellingInput.push({ char: letterObj.char, sourceId: letterObj.id });
+
+      // 檢查是否拼完整個單字
+      if (state.spellingInput.length === current.word.length) {
+        state.spellingSolved = true;
+        playSuccessSound();
+        speakEnglish(current.word);
+        addStar(1, `拼出來了！${current.word} 🎄⭐`);
+      }
+      render();
+    }
+
+    function resetSpellingInput() {
+      if (state.spellingSolved) return;
+      state.spellingInput = [];
+      state.spellingLetters.forEach(l => l.used = false);
+      render();
+    }
+
+    function nextSpellingWord() {
+      if (state.spellingIndex + 1 < state.spellingQueue.length) {
+        state.spellingIndex++;
+        setupSpellingWord();
+        render();
+      } else {
+        playSuccessSound();
+        addStar(2, '🎄 聖誕拼字樹全部點亮了！+2 顆星星！');
+        goHome();
+      }
+    }
+
+    function renderSpellingGame() {
+      const current = state.spellingQueue[state.spellingIndex];
+      const total = state.spellingQueue.length;
+
+      // 拼字空格槽
+      const slotsHtml = current.word.split('').map((ch, idx) => {
+        const filled = state.spellingInput[idx];
+        // 如果是 oa 字母組合，給予特別高亮提示
+        const isOa = (current.word.includes('oa') && (ch === 'o' || ch === 'a'));
+        return `
+          <div class="w-10 h-12 sm:w-12 sm:h-14 rounded-2xl border-4 flex items-center justify-center text-2xl sm:text-3xl font-black transition-all ${
+            filled
+              ? (state.spellingSolved ? 'bg-emerald-500 border-white text-white scale-105' : 'bg-amber-300 border-amber-500 text-slate-900')
+              : (isOa ? 'bg-sky-50 border-sky-300 text-sky-300' : 'bg-white border-slate-300 text-slate-300')
+          }">
+            ${filled ? filled.char : '_'}
+          </div>
+        `;
+      }).join('');
+
+      // 可點擊的字母方塊
+      const tilesHtml = state.spellingLetters.map(item => `
+        <button onclick="pickLetter(${item.id})" ${item.used ? 'disabled' : ''} class="btn-3d w-12 h-14 sm:w-14 sm:h-16 rounded-2xl border-4 font-black text-2xl sm:text-3xl transition-all ${
+          item.used
+            ? 'bg-slate-200 border-slate-300 text-slate-400 opacity-30 cursor-default'
+            : 'bg-red-500 hover:bg-red-400 border-white text-white'
+        }">
+          ${item.char}
+        </button>
+      `).join('');
+
+      return `
+        <div class="animate-pop bg-amber-50/95 rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-sky-500 text-center">
+          <div class="flex items-center justify-between mb-4">
+            <button onclick="goHome()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-black px-3.5 py-2 rounded-2xl text-sm">
+              ⬅️ 返回
+            </button>
+            <div class="bg-sky-100 text-sky-800 font-black px-4 py-1.5 rounded-full text-sm sm:text-base">
+              🎄 第 ${state.spellingIndex + 1} / ${total} 個單字
+            </div>
+            <button onclick="speakEnglish('${current.word}')" class="btn-3d bg-amber-300 text-slate-900 font-black px-3 py-1.5 rounded-2xl text-sm">
+              🔊 聽發音
+            </button>
+          </div>
+
+          <!-- 單字提示區 -->
+          <div class="bg-white rounded-3xl p-5 border-4 border-sky-200 mb-6 shadow-inner">
+            <div class="text-6xl sm:text-7xl mb-2 animate-float">${current.emoji}</div>
+            <div class="text-xl sm:text-2xl font-black text-slate-800">${current.zh}</div>
+            <div class="text-xs sm:text-sm font-bold text-sky-600 mt-1">
+              順序提示：${current.tip}
+            </div>
+
+            <!-- 字母空格 -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mt-5">
+              ${slotsHtml}
+            </div>
+          </div>
+
+          <!-- 字母按鈕池 -->
+          <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-6">
+            ${tilesHtml}
+          </div>
+
+          ${state.spellingSolved ? `
+            <button onclick="nextSpellingWord()" class="animate-pop btn-3d bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xl px-10 py-4 rounded-full border-4 border-white">
+              ${state.spellingIndex + 1 < total ? '下一個單字 ➡️' : '完成領獎 🏆'}
+            </button>
+          ` : `
+            <button onclick="resetSpellingInput()" class="text-sm font-bold text-slate-500 hover:text-slate-700 underline">
+              🔄 重新排列字母
+            </button>
+          `}
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 9. 主渲染器與背景雪花初始化
+    // ==========================================
+    function render() {
+      const container = document.getElementById('app-container');
+      switch (state.currentScreen) {
+        case 'cards':
+          container.innerHTML = renderFlashcards();
+          break;
+        case 'vocabGame':
+          container.innerHTML = renderVocabGame();
+          break;
+        case 'grammarGame':
+          container.innerHTML = renderGrammarGame();
+          break;
+        case 'spellingGame':
+          container.innerHTML = renderSpellingGame();
+          break;
+        case 'home':
+        default:
+          container.innerHTML = renderHome();
+          break;
+      }
+    }
+
+    function createSnowflakes() {
+      const snowContainer = document.getElementById('snow-container');
+      const flakes = ['❄️', '❅', '❆', '✨'];
+      for (let i = 0; i < 18; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = flakes[i % flakes.length];
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.animationDuration = (6 + Math.random() * 8) + 's';
+        flake.style.animationDelay = (Math.random() * 5) + 's';
+        flake.style.fontSize = (0.9 + Math.random() * 1.1) + 'rem';
+        snowContainer.appendChild(flake);
+      }
+    }
+
+    window.onload = function () {
+      createSnowflakes();
+      render();
+    };
+  </script>
+</body>
+</html>
