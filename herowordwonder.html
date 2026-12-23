@@ -2451,14 +2451,15 @@
   let worldTime = 0;
 
   function pollGamepad() {
-    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-    const pad = pads && pads[0];
-    if (!pad) return;
-    if (!gamepadConnected) {
-      gamepadConnected = true;
-      showToast('🎮 Switch / PS5 手把已連線！用搖桿跑、A 鍵跳躍！', 'ok', 3000);
-    }
-    const ax = pad.axes[0] || 0;
+    function pollGamepad() {
+  let pads = [];
+  try {
+    pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  } catch (_) {
+    return;
+  }
+  const pad = pads && pads[0];
+  // 其餘邏輯維持原樣
     const padLeft = ax < -0.35 || pad.buttons[14]?.pressed;
     const padRight = ax > 0.35 || pad.buttons[15]?.pressed;
     const padA = pad.buttons[0]?.pressed || pad.buttons[1]?.pressed;
